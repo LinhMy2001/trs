@@ -317,10 +317,14 @@ select.mini{height:28px;min-width:0;padding:0 4px;font-size:12.5px}
 .acts2{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
 .acts2 .lnk{white-space:nowrap}
 .lnk.red{color:#cf1322}
+.tag.xoa{background:#fff1f0;border-color:#ffa39e;color:#cf1322}
+tr.rx td{background:#fafafa}tr.rx td.cut,tr.rx td.cut *{color:#8c8c8c!important;text-decoration:line-through}
 .ndt{width:100%;border-collapse:collapse}.ndt th,.ndt td{border:1px solid #f0f0f0;padding:6px;font-size:12.5px;text-align:left;vertical-align:top}.ndt th{background:#fafafa}
 .ckl{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto}.ckl label{display:flex;gap:8px;align-items:flex-start;font-size:13px}
 .wbox{background:#fff7e6;border:1px solid #ffd591;border-radius:6px;padding:8px 12px;font-size:12.5px;color:#ad4e00;margin:8px 0}
 .hist td,.hist th{font-size:12.5px}
+.xpl{background:#e6f4ff;border:1px solid #91caff;border-radius:6px;padding:8px 12px;margin:0 0 10px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.xpi{white-space:nowrap}
+.ptabs{display:flex;gap:0;border-bottom:1px solid #d9d9d9;margin-bottom:12px;flex-wrap:wrap}.pt{padding:9px 16px;cursor:pointer;font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px;color:#595959}.pt:hover{color:#1677ff}.pt.on{color:#1677ff;border-bottom-color:#1677ff;font-weight:600}.pt b{font-weight:600}.ptw{color:#d46b08;font-size:12px;margin-left:2px}
 .sect{font-weight:600;margin:14px 0 8px;padding-top:12px;border-top:1px dashed #e5e7eb}
 .addt{border-collapse:collapse;min-width:100%}.addt th{background:#eceef1;font-size:11.5px;font-weight:600;text-align:center;padding:8px 6px;border:1px solid #dfe3e8;position:sticky;top:0;z-index:1}.addt thead tr:nth-child(2) th{top:34px}.addt td{border:1px solid #eef0f3;padding:6px;vertical-align:top}.addt td.cerr .in{border-color:#ff4d4f;background:#fff1f0}
 </style>
@@ -353,14 +357,15 @@ select.mini{height:28px;min-width:0;padding:0 4px;font-size:12.5px}
 
       <div class=&quot;card&quot;>
         <div class=&quot;ttl&quot;>Chuẩn hóa dữ liệu
-          <span class=&quot;info&quot; data-tip=&quot;Hệ thống sao chép dữ liệu báo cáo Tổng rà soát (PL02–PL05, Đã gửi) thành danh sách chuẩn. Báo cáo gốc giữ nguyên, không bị sửa. Đơn vị chỉ chỉnh Hình thức xử lý, Lộ trình, Tiêu chí (theo từng nội dung); thêm VB phải nhập lý do. Mọi thay đổi được lưu vết. Xác nhận xong, danh sách chuẩn mới chuyển sang Đề xuất xử lý.&quot;>i</span>
+          <span class=&quot;info&quot; data-tip=&quot;Hệ thống sao chép dữ liệu báo cáo Tổng rà soát (Đã gửi) thành danh sách chuẩn, xem theo từng phụ lục PL02 – PL05 như màn Nhập kết quả rà soát (mỗi bản ghi 1 dòng). Báo cáo gốc giữ nguyên, không bị sửa. Đơn vị chỉ chỉnh Hình thức xử lý, Lộ trình, Tiêu chí (theo từng nội dung); thêm VB phải nhập lý do. Mọi thay đổi được lưu vết. Xác nhận xong, danh sách chuẩn mới chuyển sang Đề xuất xử lý.&quot;>i</span>
         </div>
         <div class=&quot;fr&quot;>
           <div class=&quot;fi&quot;><label>Năm<span class=&quot;req&quot;>*</span></label><select class=&quot;in&quot; style=&quot;min-width:100px&quot;><option>2025</option></select></div>
           <div class=&quot;fi&quot;><label>Đợt rà soát<span class=&quot;req&quot;>*</span></label><select class=&quot;in&quot; style=&quot;min-width:240px&quot;><option>Tổng rà soát VBQPPL năm 2025</option></select></div>
+          <div class=&quot;fi&quot;><label>Phụ lục<span class=&quot;req&quot;>*</span></label><select class=&quot;in&quot; id=&quot;q-pl&quot; style=&quot;min-width:300px&quot; onchange=&quot;setTab(this.value)&quot;><option value=&quot;PL02&quot;>PL02 – Sửa đổi, bổ sung / Thay thế / Bãi bỏ một phần</option><option value=&quot;PL03&quot;>PL03 – Ban hành mới</option><option value=&quot;PL04&quot;>PL04 – Bãi bỏ toàn bộ</option><option value=&quot;PL05&quot;>PL05 – Tạm ngưng hiệu lực toàn bộ</option></select></div>
           <div class=&quot;fi&quot;><label>Cơ quan/Đơn vị báo cáo</label><div class=&quot;ts&quot;><input class=&quot;in&quot; id=&quot;q-dv&quot; readonly placeholder=&quot;Tất cả&quot; onclick=&quot;toggleTree(event)&quot;><div class=&quot;tsp&quot; id=&quot;q-dv-p&quot; onclick=&quot;event.stopPropagation()&quot;></div></div></div>
           <div class=&quot;fi&quot;><label>Loại văn bản</label><select class=&quot;in&quot; id=&quot;q-loai&quot; style=&quot;min-width:200px&quot;></select></div>
-          <div class=&quot;fi&quot;><label>Hình thức xử lý</label><select class=&quot;in&quot; id=&quot;q-hf&quot; style=&quot;min-width:170px&quot;></select></div>
+          <div class=&quot;fi&quot; id=&quot;q-hf-w&quot;><label>Hình thức xử lý</label><select class=&quot;in&quot; id=&quot;q-hf&quot; style=&quot;min-width:170px&quot;></select></div>
           <div class=&quot;fi&quot;><label>Tiêu chí</label><select class=&quot;in&quot; id=&quot;q-tc&quot; style=&quot;min-width:150px&quot;></select></div>
           <div class=&quot;fi&quot;><label>Lộ trình (năm)</label><select class=&quot;in&quot; id=&quot;q-yr&quot; style=&quot;min-width:110px&quot;></select></div>
           <div class=&quot;fi&quot;><label>Từ khóa</label><input class=&quot;in&quot; id=&quot;q-kw&quot; placeholder=&quot;Nhập số, ký hiệu, tên VB&quot; style=&quot;min-width:200px&quot;></div>
@@ -370,10 +375,8 @@ select.mini{height:28px;min-width:0;padding:0 4px;font-size:12.5px}
       </div>
 
       <div class=&quot;card&quot;>
-        <div class=&quot;sum&quot; id=&quot;sum&quot;></div>
-        <div class=&quot;chips&quot; id=&quot;chips&quot;></div>
         <div class=&quot;tb-bar&quot;>
-          <span class=&quot;n&quot;><b>Danh sách chuẩn (gộp PL02–PL05)</b> · Hiển thị: <b style=&quot;color:#ff4d4f&quot; id=&quot;d-tot&quot;>0</b> văn bản <span class=&quot;muted&quot; id=&quot;d-sum&quot;></span></span>
+          <span class=&quot;n&quot;><b id=&quot;d-ttl&quot;>Danh sách chuẩn</b> · Hiển thị: <b style=&quot;color:#ff4d4f&quot; id=&quot;d-tot&quot;>0</b> bản ghi <span id=&quot;d-sum&quot;></span></span>
           <span style=&quot;display:flex;gap:8px;align-items:center&quot;>
             <span class=&quot;small&quot; id=&quot;dirty&quot; style=&quot;color:#d46b08;display:none&quot;>● Có thay đổi chưa lưu</span>
             <button class=&quot;btn&quot; onclick=&quot;openHist(null)&quot;>🕘 Lịch sử thay đổi</button>
@@ -382,11 +385,12 @@ select.mini{height:28px;min-width:0;padding:0 4px;font-size:12.5px}
             <button class=&quot;btn p&quot; id=&quot;b-cf&quot; onclick=&quot;confirmAll()&quot;>✔ Xác nhận</button>
           </span>
         </div>
+        <div id=&quot;xpl&quot;></div>
         <div class=&quot;tbw&quot;><table>
           <thead id=&quot;d-head&quot;></thead>
           <tbody id=&quot;d-body&quot;></tbody>
         </table></div>
-        <div class=&quot;note&quot;>Mockup gợi ý – dữ liệu minh họa (dữ liệu giả). ● = khác giá trị ban đầu, giá trị gốc hiện ngay dưới. Lộ trình: chữ NSD nhập rõ ràng thì hệ thống điền sẵn gợi ý tháng/năm; chữ mơ hồ thì để trống (⚠), NSD phải chọn. Hình thức chỉ đổi trong cùng nhóm PL (PL02: Sửa đổi, bổ sung / Thay thế / Bãi bỏ một phần); Ban hành mới, Bãi bỏ toàn bộ, Tạm ngưng hiệu lực toàn bộ khóa. Bấm số, ký hiệu / tên VB để xem bản ghi gốc.</div>
+        <div class=&quot;note&quot;>Mockup gợi ý – dữ liệu minh họa (dữ liệu giả). ● = khác giá trị ban đầu, giá trị gốc hiện ngay dưới. Lộ trình: chữ NSD nhập rõ ràng thì hệ thống điền sẵn gợi ý tháng/năm; chữ mơ hồ thì để trống (⚠), NSD phải chọn. Chọn Phụ lục ở ô tìm kiếm; bảng hiện đúng cột của phụ lục như màn Nhập kết quả rà soát, mỗi bản ghi 1 dòng (không gộp ô). Cột Hình thức (10) chỉ có ở PL02, sửa theo từng dòng (Sửa đổi, bổ sung / Thay thế / Bãi bỏ một phần). Thêm VB nhập theo mẫu của phụ lục đang chọn. Bấm số, ký hiệu / tên VB để xem bản ghi gốc.</div>
       </div>
     </div>
   </div>
@@ -397,6 +401,25 @@ select.mini{height:28px;min-width:0;padding:0 4px;font-size:12.5px}
   <div class=&quot;mh&quot;>Chọn tiêu chí rà soát <span class=&quot;lnk&quot; onclick=&quot;closeM('m-tc')&quot;>✕</span></div>
   <div class=&quot;mb&quot;><div class=&quot;sel&quot; id=&quot;tc-info&quot;></div><div class=&quot;ckl&quot; id=&quot;tc-list&quot;></div><div class=&quot;og&quot; id=&quot;tc-og&quot;></div></div>
   <div class=&quot;mf&quot;><button class=&quot;btn&quot; onclick=&quot;closeM('m-tc')&quot;>Hủy</button><button class=&quot;btn p&quot; onclick=&quot;saveTc()&quot;>Áp dụng</button></div>
+</div></div>
+
+<!-- Modal: Sửa tên văn bản (áp dụng cho mọi dòng của cùng VB) -->
+<div class=&quot;mk&quot; id=&quot;m-nm&quot;><div class=&quot;md&quot; style=&quot;width:620px&quot;>
+  <div class=&quot;mh&quot;>Sửa tên văn bản <span class=&quot;lnk&quot; onclick=&quot;closeM('m-nm')&quot;>✕</span></div>
+  <div class=&quot;mb&quot;><div class=&quot;sel&quot; id=&quot;nm-info&quot;></div>
+    <div class=&quot;fi&quot; style=&quot;margin-top:10px&quot;><label>Tên văn bản<span class=&quot;req&quot;>*</span></label><textarea class=&quot;in&quot; id=&quot;nm-v&quot; style=&quot;width:100%;height:70px;padding:6px 8px&quot;></textarea></div>
+    <div class=&quot;fi&quot; style=&quot;margin-top:10px&quot;><label>Lý do sửa<span class=&quot;req&quot;>*</span></label><input class=&quot;in&quot; id=&quot;nm-why&quot; style=&quot;width:100%&quot; placeholder=&quot;VD: Báo cáo nhập sai chính tả tên văn bản&quot;></div>
+    <div class=&quot;og&quot; id=&quot;nm-og&quot; style=&quot;margin-top:8px&quot;></div><div class=&quot;err&quot; id=&quot;nm-err&quot;></div></div>
+  <div class=&quot;mf&quot;><button class=&quot;btn&quot; onclick=&quot;closeM('m-nm')&quot;>Hủy</button><button class=&quot;btn p&quot; onclick=&quot;saveNm()&quot;>Lưu</button></div>
+</div></div>
+
+<!-- Modal: Xóa bản ghi (xóa mềm – vẫn hiện trong danh sách, ghi chú Đã xóa + lý do) -->
+<div class=&quot;mk&quot; id=&quot;m-del&quot;><div class=&quot;md&quot; style=&quot;width:600px&quot;>
+  <div class=&quot;mh&quot;>Xóa bản ghi <span class=&quot;lnk&quot; onclick=&quot;closeM('m-del')&quot;>✕</span></div>
+  <div class=&quot;mb&quot;><div class=&quot;sel&quot; id=&quot;del-info&quot;></div>
+    <div class=&quot;fi&quot; style=&quot;margin-top:10px&quot;><label>Lý do xóa<span class=&quot;req&quot;>*</span></label><input class=&quot;in&quot; id=&quot;del-why&quot; style=&quot;width:100%&quot; placeholder=&quot;VD: Văn bản đã hết hiệu lực trước kỳ rà soát / nhập trùng&quot;></div>
+    <div class=&quot;og&quot; style=&quot;margin-top:8px&quot;>Bản ghi vẫn hiển thị trong danh sách với trạng thái &quot;Đã xóa&quot; và không chuyển sang Đề xuất xử lý. Báo cáo gốc giữ nguyên.</div><div class=&quot;err&quot; id=&quot;del-err&quot;></div></div>
+  <div class=&quot;mf&quot;><button class=&quot;btn&quot; onclick=&quot;closeM('m-del')&quot;>Hủy</button><button class=&quot;btn p&quot; style=&quot;background:#cf1322;border-color:#cf1322&quot; onclick=&quot;saveDel()&quot;>Xóa</button></div>
 </div></div>
 
 <!-- Modal: Thêm / Sửa VB thêm mới -->
@@ -436,6 +459,8 @@ let role='xa';
 const ROWS={
  PL02:[
   {u:'UBND xã Phú Lâm',no:'12/2021/QĐ-UBND',nm:'Quy định quản lý chợ trên địa bàn xã',cq:'UBND xã Phú Lâm',nd:'Sửa Điều 5 về phí sử dụng diện tích bán hàng',hf:'Sửa đổi, bổ sung',m:'09',y:'2026',raw:'Quý III/2026'},
+  {u:'UBND xã Phú Lâm',no:'12/2021/QĐ-UBND',nm:'Quy định quản lý chợ trên địa bàn xã',cq:'UBND xã Phú Lâm',nd:'Bổ sung Điều 7a về quản lý an toàn thực phẩm tại chợ',hf:'Sửa đổi, bổ sung',m:'12',y:'2026',raw:'Tháng 12/2026',tc:['Tiêu chí 1.4 - Tiêu chí về xây dựng, thi hành pháp luật','Tiêu chí 2.3']},
+  {u:'UBND xã Phú Lâm',no:'12/2021/QĐ-UBND',nm:'Quy định quản lý chợ trên địa bàn xã',cq:'UBND xã Phú Lâm',nd:'Bãi bỏ khoản 3 Điều 9 về thu phí trông giữ xe',hf:'Bãi bỏ một phần',m:'',y:'',raw:'Khi có hướng dẫn của tỉnh',amb:1,tc:['Tiêu chí 5']},
   {u:'UBND xã Phú Lâm',no:'03/2020/NQ-HĐND',nm:'Nghị quyết về hỗ trợ học sinh khó khăn',cq:'HĐND xã Phú Lâm',nd:'Thay thế toàn bộ do căn cứ hết hiệu lực',hf:'Thay thế',m:'06',y:'2027',raw:'Tháng 6/2027'},
   {u:'UBND xã Phú Lâm',no:'08/2019/QĐ-UBND',nm:'Quy chế phối hợp quản lý trật tự xây dựng',cq:'UBND xã Phú Lâm',nd:'Sửa khoản 2 Điều 3',hf:'Sửa đổi, bổ sung',m:'',y:'',raw:'Trình đồng thời với VB khác',amb:1},
   {u:'UBND xã Phú Lâm',no:'15/2022/QĐ-UBND',nm:'Quy định đặt tên đường, công trình công cộng',cq:'UBND xã Phú Lâm',nd:'Bổ sung tiêu chí đặt tên',hf:'Sửa đổi, bổ sung',m:'',y:'',raw:'Giai đoạn 2028–2030',amb:1},
@@ -470,7 +495,7 @@ const MOS=['01','02','03','04','05','06','07','08','09','10','11','12'],YRS=['20
 const ALL=[];let GID=0;const GK={};
 Object.keys(ROWS).forEach(pl=>ROWS[pl].forEach(r=>{r.pl=pl;r.src='bc';r.hf=HF_AUTO[pl]||r.hf;
   if(!r.tc)r.tc=['Tiêu chí 2.1'];const k=pl+'|'+r.u+'|'+r.no+'|'+r.nm;if(!GK[k])GK[k]=++GID;r.gid=GK[k];
-  r.o={hf:r.hf,m:r.m,y:r.y,tc:r.tc.slice()};ALL.push(r)}));
+  r.o={hf:r.hf,m:r.m,y:r.y,tc:r.tc.slice(),nm:r.nm};ALL.push(r)}));
 const LOG=[];
 function loaiOf(r){if(r.loai)return r.loai;const nq=/NQ-/.test(r.no)||/^HĐND/.test(r.cq||'');const tinh=/tỉnh/.test(r.u);return(nq?'Nghị quyết của HĐND ':'Quyết định của UBND ')+(tinh?'tỉnh':'cấp xã')}
 function lvOf(r){return r.lvc||'Hành chính'}
@@ -502,74 +527,92 @@ function myRows(){return ALL.filter(r=>!r.del&amp;&amp;visU(r.u))}
 const conf={};
 function ownUnits(){return[UNITS[role]]}
 function isConfirmed(){return ownUnits().every(u=>conf[u])}
-function canEdit(r){if(conf[r.u])return false;return visU(r.u)}
+function canEdit(r){if(conf[r.u]||r.xoa)return false;return visU(r.u)}
 /* ===== So sánh với giá trị ban đầu ===== */
 const tcEq=(a,b)=>a.slice().sort().join('|')===b.slice().sort().join('|');
-const chHf=r=>r.hf!==r.o.hf,chLt=r=>r.m!==r.o.m||r.y!==r.o.y,chTc=r=>!tcEq(r.tc,r.o.tc);
-const changed=r=>r.src==='bc'&amp;&amp;(chHf(r)||chLt(r)||chTc(r));
+const chHf=r=>r.hf!==r.o.hf,chLt=r=>r.m!==r.o.m||r.y!==r.o.y,chTc=r=>!tcEq(r.tc,r.o.tc),chNm=r=>r.o.nm!=null&amp;&amp;r.nm!==r.o.nm;
+const changed=r=>r.src==='bc'&amp;&amp;(chHf(r)||chLt(r)||chTc(r)||chNm(r));
 let STT={};
 /* ===== Render ===== */
 let chip='all';
-const srcOf=r=>r.src==='new'?'new':changed(r)?'chg':'bc';
+const srcOf=r=>r.xoa?'xoa':r.src==='new'?'new':changed(r)?'chg':'bc';
 function fillFilters(){const all=myRows();const sv=(id,arr)=>{const v=$(id).value;$(id).innerHTML='<option value=&quot;&quot;></option>'+arr.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')};
-  sv('q-loai',[...new Set(all.map(loaiOf))].sort((a,b)=>ord(a)-ord(b)));sv('q-hf',[...new Set(all.map(r=>r.hf))]);sv('q-tc',TCS);sv('q-yr',['(Chưa chọn)'].concat(YRS))}
-function resetDet(){['q-kw','q-loai','q-hf','q-tc','q-yr','q-dv'].forEach(i=>$(i).value='');selDv='';chip='all';renderDet()}
+  sv('q-loai',[...new Set(all.map(loaiOf))].sort((a,b)=>ord(a)-ord(b)));sv('q-hf',HF02);sv('q-tc',TCS);sv('q-yr',['(Chưa chọn)'].concat(YRS))}
+function resetDet(){['q-kw','q-loai','q-hf','q-tc','q-yr','q-dv'].forEach(i=>$(i).value='');selDv='';chip='all';tab='PL02';$('q-pl').value='PL02';renderDet()}
 function setChip(c){chip=c;renderDet()}
+/* ===== Giống TRS (user chốt 15/12): chọn Phụ lục ở ô tìm kiếm, mỗi bản ghi 1 dòng, không gộp ô; (10) sửa theo từng dòng ===== */
+let tab='PL02';
+const PL_TTL={PL02:'PL02 – Sửa đổi, bổ sung / Thay thế / Bãi bỏ một phần',PL03:'PL03 – Ban hành mới',PL04:'PL04 – Bãi bỏ toàn bộ',PL05:'PL05 – Tạm ngưng hiệu lực toàn bộ'};
+function setTab(p){tab=p;$('q-pl').value=p;chip='all';$('q-hf').value='';renderDet()}
 function renderDet(){
   fillFilters();
-  // STT ổn định theo toàn bộ dữ liệu đơn vị thấy (sắp theo thứ bậc hiệu lực → PL → thứ tự)
-  const base=myRows().slice().sort((a,c)=>ord(loaiOf(a))-ord(loaiOf(c))||a.pl.localeCompare(c.pl)||a.gid-c.gid);
-  STT={};let n=0;base.forEach(r=>{if(!STT[r.gid])STT[r.gid]=++n});
-  const all=myRows(),cnt={all:0,bc:0,chg:0,new:0};
+  $('q-hf-w').style.display=tab==='PL02'?'':'none';
+  const mine=myRows();
+  const base=mine.filter(r=>r.pl===tab).sort((a,c)=>ord(loaiOf(a))-ord(loaiOf(c))||a.gid-c.gid);
+  const all=base,cnt={all:0,bc:0,chg:0,new:0};
   all.forEach(r=>{cnt.all++;cnt[srcOf(r)]++});
   const nGoc=all.filter(r=>r.src==='bc').length,nChuan=all.length,nTrong=all.filter(r=>(!r.m||!r.y)).length;
-  $('sum').innerHTML='<span>Báo cáo gốc: <b>'+nGoc+'</b> nội dung (PL02–PL05, Đã gửi) &amp;nbsp;→&amp;nbsp; Danh sách chuẩn: <b>'+nChuan+'</b> nội dung &amp;nbsp;·&amp;nbsp; Đã chỉnh <b>'+cnt.chg+'</b> · Thêm mới <b>'+cnt.new+'</b> · Lộ trình chưa chọn <b class=&quot;r&quot;>'+nTrong+'</b></span>'+
-    (isConfirmed()?'<span class=&quot;tag ok&quot;>Đã xác nhận '+conf[ownUnits()[0]]+' – dữ liệu đã khóa</span>':'<span class=&quot;tag&quot;>Chưa xác nhận</span>');
-  const C=[['all','Tất cả'],['bc','Từ báo cáo'],['chg','Đã chỉnh'],['new','Thêm mới']];
-  $('chips').innerHTML='<span class=&quot;small muted&quot; style=&quot;align-self:center&quot;>Nguồn:</span>'+C.map(c=>'<span class=&quot;chip '+(c[2]||'')+(chip===c[0]?' on':'')+'&quot; onclick=&quot;setChip(\''+c[0]+'\')&quot;>'+c[1]+'<b>('+cnt[c[0]]+')</b></span>').join('');
-  const kw=$('q-kw').value.toLowerCase(),fl=$('q-loai').value,fh=$('q-hf').value,ft=$('q-tc').value,fy=$('q-yr').value,su=selUnits();
+  const stTag=isConfirmed()?'<span class=&quot;tag ok&quot;>Đã xác nhận '+conf[ownUnits()[0]]+' – dữ liệu đã khóa</span>':'<span class=&quot;tag&quot;>Chưa xác nhận</span>';
+  const CH=[['all','Tất cả'],['bc','Từ báo cáo'],['chg','Đã chỉnh'],['new','Thêm mới']];
+  const kw=$('q-kw').value.toLowerCase(),fl=$('q-loai').value,fh=tab==='PL02'?$('q-hf').value:'',ft=$('q-tc').value,fy=$('q-yr').value,su=selUnits();
   const rows=base.filter(r=>(!su||su.includes(r.u))&amp;&amp;(!kw||(r.no+' '+r.nm).toLowerCase().includes(kw))&amp;&amp;(!fl||loaiOf(r)===fl)&amp;&amp;(!fh||r.hf===fh)&amp;&amp;(!ft||r.tc.includes(ft))&amp;&amp;(!fy||(fy==='(Chưa chọn)'?!r.y:r.y===fy))&amp;&amp;(chip==='all'||srcOf(r)===chip));
-  const G=[],M={};rows.forEach(r=>{if(!M[r.gid]){M[r.gid]={gid:r.gid,rs:[]};G.push(M[r.gid])}M[r.gid].rs.push(r)});
-  $('d-tot').textContent=G.length;$('d-sum').textContent='('+rows.length+' nội dung)';
-  $('d-head').innerHTML='<tr class=&quot;grp&quot;><th>STT</th><th>Đơn vị báo cáo</th><th>Lĩnh vực</th><th>Loại văn bản 🔒</th><th style=&quot;min-width:240px&quot;>VB được đề xuất xử lý 🔒</th><th style=&quot;min-width:180px&quot;>Hình thức xử lý văn bản được rà soát ✎<div class=&quot;og&quot;>(theo văn bản)</div></th><th style=&quot;min-width:260px&quot;>Nội dung đề xuất xử lý 🔒</th><th style=&quot;min-width:170px&quot;>Lộ trình xử lý ✎<div class=&quot;og&quot;>(theo nội dung)</div></th><th style=&quot;min-width:170px&quot;>Tiêu chí rà soát ✎<div class=&quot;og&quot;>(theo nội dung)</div></th><th style=&quot;min-width:150px&quot;>Nguồn</th><th style=&quot;min-width:90px&quot;>Thao tác</th></tr>';
+  // Từ khóa: tìm thêm ở các phụ lục khác (cùng điều kiện lọc, trừ Phụ lục / Hình thức) → báo VB đang ở PL nào (KH yêu cầu 14/12)
+  {const oth=kw?mine.filter(r=>r.pl!==tab&amp;&amp;(!su||su.includes(r.u))&amp;&amp;(r.no+' '+r.nm).toLowerCase().includes(kw)&amp;&amp;(!fl||loaiOf(r)===fl)&amp;&amp;(!ft||r.tc.includes(ft))&amp;&amp;(!fy||(fy==='(Chưa chọn)'?!r.y:r.y===fy))):[];
+   const by={};oth.forEach(r=>by[r.pl]=(by[r.pl]||0)+1);const ks=Object.keys(by).sort();
+   $('xpl').innerHTML=ks.length?'<div class=&quot;xpl&quot;>ⓘ '+(rows.length?'Văn bản khớp &quot;'+esc($('q-kw').value.trim())+'&quot; còn có ở: ':'Không có kết quả trong '+tab+'. Văn bản khớp &quot;'+esc($('q-kw').value.trim())+'&quot; có ở: ')+
+     ks.map(p=>'<span class=&quot;xpi&quot;><b>'+esc(PL_TTL[p])+'</b> ('+by[p]+' bản ghi) <button class=&quot;lnk&quot; onclick=&quot;setTab(\''+p+'\')&quot;>Xem →</button></span>').join('')+'</div>':''}
+  $('d-ttl').textContent='Danh sách chuẩn – '+PL_TTL[tab];$('d-tot').textContent=rows.length;$('d-sum').innerHTML=' &amp;nbsp;'+stTag;
+  $('b-add').textContent='＋ Thêm VB vào '+tab;
+  // Cột = đúng cột của PL trong màn Nhập kết quả rà soát TRS (COLS_ADD), 1 hàng tiêu đề, không gộp
+  const cs=COLS_ADD[tab].cols,ED=['nm','hf','lt','tc'];
+  $('d-head').innerHTML='<tr><th>STT</th><th style=&quot;min-width:140px&quot;>Đơn vị báo cáo</th>'+cs.map(c=>'<th style=&quot;min-width:'+Math.min(c.w,c.k==='nd'||c.k==='nm'||c.k==='cc'?220:150)+'px&quot;>'+c.l+(ED.includes(c.k)?' ✎':'')+'</th>').join('')+'<th style=&quot;min-width:130px&quot;>Nguồn</th><th style=&quot;min-width:90px&quot;>Thao tác</th></tr>';
   let html='';
-  G.forEach(g=>{const k=g.rs.length,sp=k>1?' rowspan=&quot;'+k+'&quot;':'',r0=g.rs[0],ed0=canEdit(r0);
-    g.rs.forEach((r,j)=>{const i=ALL.indexOf(r),ed=canEdit(r),s=srcOf(r);
-      const vb=r.pl==='PL03'?esc(r.nm)+' <i class=&quot;muted&quot;>(đề xuất ban hành mới)</i>':'<b>'+esc(r.no)+'</b> – '+esc(r.nm);
-      // Hình thức (ND): PL02 chọn trong nhóm; PL03–05 khóa
-      // Lộ trình (ND): Tháng/Năm
-      const so=(f,arr,v)=>'<select class=&quot;in mini&quot; onchange=&quot;setF('+i+',\''+f+'\',this.value)&quot;><option value=&quot;&quot;>'+(f==='m'?'Tháng':'Năm')+'</option>'+arr.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
-      const lt=(ed?so('m',MOS,r.m)+' '+so('y',YRS,r.y):(r.y?r.m+'/'+r.y:'<span class=&quot;muted&quot;>—</span>'))+((!r.m||!r.y)?' <span title=&quot;Chưa chọn lộ trình&quot; style=&quot;color:#d46b08&quot;>⚠</span>':'')+(r.src==='bc'&amp;&amp;chLt(r)?'<span class=&quot;dot&quot;>●</span>':'')+
-        (r.src==='bc'?'<div class=&quot;og&quot;>gốc: '+(r.raw?'&quot;'+esc(r.raw)+'&quot;':'<i>(trống)</i>')+(r.amb?' – chưa gợi ý được, chọn tháng/năm':'')+'</div>':'');
-      // (10) Hình thức xử lý văn bản được rà soát – theo VB (ô gộp). PL02 chọn trong nhóm; PL03–05 khóa. Các dòng cùng VB đang khác nhau → ⚠ chọn lại.
-      const gAll=ALL.filter(x=>x.gid===r0.gid&amp;&amp;!x.del),hfs=[...new Set(gAll.map(x=>x.hf))],hfOne=hfs.length===1,hfCh=gAll.some(x=>x.src==='bc'&amp;&amp;chHf(x));
-      const hf=(ed0&amp;&amp;r0.pl==='PL02'?'<select class=&quot;in mini&quot; onchange=&quot;setHf('+r0.gid+',this.value)&quot;>'+(hfOne?'':'<option value=&quot;&quot; selected>-- Chọn lại --</option>')+HF02.map(x=>'<option'+(hfOne&amp;&amp;x===r0.hf?' selected':'')+'>'+x+'</option>').join('')+'</select>':esc(hfOne?r0.hf:hfs.join(' / '))+(r0.pl!=='PL02'?' 🔒':''))+
-        (hfOne?'':'<div class=&quot;og&quot; style=&quot;color:#d46b08&quot;>⚠ Các nội dung đang khác hình thức: '+esc(hfs.join(' / '))+'</div>')+
-        (hfCh?'<span class=&quot;dot&quot;>●</span><div class=&quot;og&quot;>gốc: '+esc([...new Set(gAll.filter(x=>x.src==='bc').map(x=>x.o.hf))].join(' / '))+'</div>':'');
-      // Tiêu chí (theo từng dòng như TRS: 1 VB nhiều ND, mỗi ND nhiều tiêu chí)
-      const tc='<div class=&quot;tcs&quot;>'+(r.tc.length?r.tc.map(t=>'<span class=&quot;tcc&quot; title=&quot;'+esc(t)+'&quot;>'+esc(t.split(' - ')[0])+'</span>').join(''):'<span class=&quot;muted&quot;>—</span>')+(canEdit(r)?' <button class=&quot;lnk&quot; onclick=&quot;openTc('+i+')&quot;>Chọn ▾</button>':'')+'</div>'+
-        (r.src==='bc'&amp;&amp;chTc(r)?'<span class=&quot;dot&quot;>●</span><div class=&quot;og&quot;>gốc: '+esc(r.o.tc.map(t=>t.split(' - ')[0]).join('; ')||'—')+'</div>':'');
-      const SRC={bc:'<span class=&quot;tag&quot;>Từ báo cáo</span>',chg:'<span class=&quot;tag chg&quot;>Đã chỉnh ●</span>',new:'<span class=&quot;tag new&quot;>★ Thêm mới</span><div class=&quot;og&quot;>Lý do: '+esc(r.why||'')+'</div>'}[s];
-      const act=[];act.push('<button class=&quot;lnk&quot; onclick=&quot;openHist('+r.gid+')&quot; title=&quot;Lịch sử thay đổi&quot;>🕘 Lịch sử</button>');
-      const mixed=gAll.some(x=>x.src==='bc');
-      if(canEdit(r)&amp;&amp;r.src==='new'){if(mixed){act.push('<button class=&quot;lnk&quot; onclick=&quot;openAddNd('+r.gid+','+i+')&quot;>Sửa</button>');act.push('<button class=&quot;lnk red&quot; onclick=&quot;delNd('+i+')&quot;>Xóa</button>')}
-        else if(!j){act.push('<button class=&quot;lnk&quot; onclick=&quot;openAdd('+r.gid+')&quot;>Sửa</button>');act.push('<button class=&quot;lnk red&quot; onclick=&quot;delNew('+r.gid+')&quot;>Xóa</button>')}}
-      const addNd=(!j&amp;&amp;ed0&amp;&amp;r0.pl==='PL02'&amp;&amp;mixed)?'<div style=&quot;margin-top:6px&quot;><button class=&quot;lnk&quot; onclick=&quot;openAddNd('+r0.gid+')&quot; title=&quot;Bổ sung nội dung còn thiếu cho văn bản này&quot;>＋ Bổ sung nội dung</button></div>':'';
-      let tr='<tr class=&quot;'+(j?'sub ':'')+'&quot;>';
-      if(!j)tr+='<td class=&quot;num&quot;'+sp+'>'+STT[g.gid]+'</td><td'+sp+'>'+esc(r.u)+'</td><td'+sp+'>'+esc(lvOf(r))+'</td><td'+sp+'>'+esc(loaiOf(r))+'</td><td class=&quot;lg&quot;'+sp+'><span class=&quot;vbl&quot; onclick=&quot;openSrc('+i+')&quot; title=&quot;Xem bản ghi gốc&quot;>'+vb+'</span>'+addNd+'</td>'+'<td'+sp+'>'+hf+'</td>';
-      tr+='<td class=&quot;xl stk&quot;>'+(k>1?'<b>ND'+(j+1)+':</b> ':'')+clamp(r.nd)+'</td><td class=&quot;lt stk&quot;>'+lt+'</td>';
-      tr+='<td class=&quot;stk&quot;>'+tc+'</td>';
-      tr+='<td>'+SRC+'</td><td><div class=&quot;acts2&quot;>'+act.join('')+'</div></td></tr>';html+=tr})});
-  $('d-body').innerHTML=G.length?html:'<tr><td colspan=&quot;11&quot; style=&quot;text-align:center;padding:30px&quot; class=&quot;muted&quot;>Không có văn bản phù hợp điều kiện lọc</td></tr>';
-  const done=isConfirmed(),coSua=myRows().some(canEdit);
+  rows.forEach((r,n)=>{const i=ALL.indexOf(r),ed=canEdit(r),s=srcOf(r);
+    const so=(f,arr,v)=>'<select class=&quot;in mini&quot; onchange=&quot;setF('+i+',\''+f+'\',this.value)&quot;><option value=&quot;&quot;>'+(f==='m'?'Tháng':'Năm')+'</option>'+arr.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('')+'</select>';
+    const lt=(ed?so('m',MOS,r.m)+' '+so('y',YRS,r.y):(r.y?r.m+'/'+r.y:'<span class=&quot;muted&quot;>—</span>'))+((!r.m||!r.y)?' <span title=&quot;Chưa chọn lộ trình&quot; style=&quot;color:#d46b08&quot;>⚠</span>':'')+(r.src==='bc'&amp;&amp;chLt(r)?'<span class=&quot;dot&quot;>●</span>':'')+
+      (r.src==='bc'?'<div class=&quot;og&quot;>gốc: '+(r.raw?'&quot;'+esc(r.raw)+'&quot;':'<i>(trống)</i>')+(r.amb?' – chưa gợi ý được, chọn tháng/năm':'')+'</div>':'');
+    // (10) Hình thức – chỉ PL02, sửa theo từng dòng như TRS
+    const hf=(ed?'<select class=&quot;in mini&quot; onchange=&quot;setF('+i+',\'hf\',this.value)&quot;>'+HF02.map(x=>'<option'+(x===r.hf?' selected':'')+'>'+x+'</option>').join('')+'</select>':esc(r.hf))+
+      (r.src==='bc'&amp;&amp;chHf(r)?'<span class=&quot;dot&quot;>●</span><div class=&quot;og&quot;>gốc: '+esc(r.o.hf)+'</div>':'');
+    const tc='<div class=&quot;tcs&quot;>'+(r.tc.length?r.tc.map(t=>'<span class=&quot;tcc&quot; title=&quot;'+esc(t)+'&quot;>'+esc(t.split(' - ')[0])+'</span>').join(''):'<span class=&quot;muted&quot;>—</span>')+(ed?' <button class=&quot;lnk&quot; onclick=&quot;openTc('+i+')&quot;>Chọn ▾</button>':'')+'</div>'+
+      (r.src==='bc'&amp;&amp;chTc(r)?'<span class=&quot;dot&quot;>●</span><div class=&quot;og&quot;>gốc: '+esc(r.o.tc.map(t=>t.split(' - ')[0]).join('; ')||'—')+'</div>':'');
+    const SRC={bc:'<span class=&quot;tag&quot;>Từ báo cáo</span>',chg:'<span class=&quot;tag chg&quot;>Đã chỉnh ●</span>'+(ed?'<input class=&quot;in mini&quot; style=&quot;width:100%;margin-top:4px'+(r.cwhy?'':';border-color:#ff4d4f')+'&quot; placeholder=&quot;Lý do chỉnh *&quot; value=&quot;'+esc(r.cwhy||'').replace(/&quot;/g,'&amp;quot;')+'&quot; onchange=&quot;setWhy('+i+',this.value)&quot;>'+(r.cwhy?'':'<div class=&quot;og&quot; style=&quot;color:#cf1322&quot;>Bắt buộc nhập lý do</div>'):'<div class=&quot;og&quot;>Lý do: '+esc(r.cwhy||'—')+'</div>'),new:'<span class=&quot;tag new&quot;>★ Thêm mới</span><div class=&quot;og&quot;>Lý do: '+esc(r.why||'')+'</div>',xoa:'<span class=&quot;tag xoa&quot;>✕ Đã xóa</span><div class=&quot;og&quot;>Lý do: '+esc(r.xoa?r.xoa.why:'')+'</div><div class=&quot;og&quot;>'+(r.xoa?esc(r.xoa.who)+' – '+r.xoa.t:'')+'</div>'+(r.src==='new'?'<div class=&quot;og&quot;>(VB thêm mới)</div>':'')}[s];
+    const act=['<button class=&quot;lnk&quot; onclick=&quot;openHist('+r.gid+')&quot; title=&quot;Lịch sử thay đổi&quot;>🕘 Lịch sử</button>'];
+    if(ed&amp;&amp;r.src==='new')act.push('<button class=&quot;lnk&quot; onclick=&quot;openAdd('+r.gid+')&quot;>Sửa</button>');if(ed)act.push('<button class=&quot;lnk red&quot; onclick=&quot;openDel('+i+')&quot;>Xóa</button>');if(r.xoa&amp;&amp;!conf[r.u]&amp;&amp;visU(r.u))act.push('<button class=&quot;lnk&quot; onclick=&quot;undoDel('+i+')&quot;>↺ Khôi phục</button>');
+    const lnk=t=>'<span class=&quot;vbl&quot; onclick=&quot;openSrc('+i+')&quot; title=&quot;Xem bản ghi gốc&quot;>'+t+'</span>';
+    const V={lv:()=>esc(lvOf(r)),loai:()=>esc(loaiOf(r)),cq:()=>esc(r.cq||'—'),no:()=>lnk('<b>'+esc(r.no)+'</b>'),ng:()=>esc(r.ng||'—'),
+      nm:()=>(tab==='PL03'?lnk(esc(r.nm)):clamp(r.nm))+(r.src==='bc'&amp;&amp;chNm(r)?'<span class=&quot;dot&quot;>●</span><div class=&quot;og&quot;>gốc: '+esc(r.o.nm)+'</div>':'')+(ed?'<div><button class=&quot;lnk&quot; onclick=&quot;openNm('+i+')&quot;>✎ Sửa</button></div>':''),cc:()=>clamp(r.cc),hf:()=>hf,nd:()=>clamp(r.nd),lt:()=>lt,tc:()=>tc,gc:()=>esc(r.gc||'')||'<span class=&quot;muted&quot;>—</span>'};
+    html+='<tr'+(r.xoa?' class=&quot;rx&quot;':'')+'><td class=&quot;num&quot;>'+(n+1)+'</td><td class=&quot;cut&quot;>'+esc(r.u)+'</td>'+cs.map(c=>'<td class=&quot;cut '+(c.k==='nd'?'xl':c.k==='lt'?'lt':c.k==='nm'||c.k==='cc'?'lg':'')+'&quot;>'+V[c.k]()+'</td>').join('')+'<td>'+SRC+'</td><td><div class=&quot;acts2&quot;>'+act.join('')+'</div></td></tr>'});
+  $('d-body').innerHTML=rows.length?html:'<tr><td colspan=&quot;'+(cs.length+4)+'&quot; style=&quot;text-align:center;padding:30px&quot; class=&quot;muted&quot;>Không có bản ghi phù hợp điều kiện lọc</td></tr>';
+  const done=isConfirmed(),coSua=mine.some(canEdit);
   $('b-add').style.display=coSua?'':'none';$('b-save').style.display=coSua?'':'none';$('b-cf').style.display=done?'none':'';
 }
+/* Xóa 1 bản ghi thêm mới (mỗi dòng độc lập như TRS) */
+/* ===== Xóa bản ghi (BBH Linh–Lê 14/12 mục 1.3.3): xóa mềm, lý do bắt buộc, vẫn hiện trong danh sách (gạch ngang, Đã xóa), lưu lịch sử; Khôi phục khi chưa xác nhận ===== */
+let delI=null;
+const vbOf=r=>(r.no&amp;&amp;r.no!=='—'?r.no+' – ':'')+r.nm;
+function openDel(i){delI=i;const r=ALL[i];$('del-info').innerHTML='<b>'+esc(vbOf(r))+'</b><div class=&quot;og&quot;>Nội dung: '+esc(r.nd.length>120?r.nd.slice(0,120)+'…':r.nd)+'</div>';
+  $('del-why').value='';$('del-err').style.display='none';$('m-del').classList.add('on')}
+function saveDel(){const r=ALL[delI],why=$('del-why').value.trim();if(!why){$('del-err').textContent='Nhập lý do xóa.';$('del-err').style.display='block';return}
+  r.xoa={why,t:now(),who:UNITS[role]};lg(r,ndLbl(r),'Xóa bản ghi',vbOf(r)+' | '+r.nd,'Đã xóa (lý do: '+why+')');closeM('m-del');setDirty(true);toast('Đã xóa bản ghi. Bản ghi vẫn hiển thị với trạng thái Đã xóa.');renderDet()}
+function undoDel(i){const r=ALL[i];if(!confirm('Khôi phục bản ghi &quot;'+vbOf(r)+'&quot;?'))return;const w=r.xoa.why;delete r.xoa;lg(r,ndLbl(r),'Khôi phục bản ghi','Đã xóa (lý do: '+w+')','Khôi phục');setDirty(true);toast('Đã khôi phục bản ghi.');renderDet()}
+function delRow(i){const r=ALL[i];if(!confirm('Xóa bản ghi thêm mới &quot;'+(r.no!=='—'?r.no+' – ':'')+r.nd.slice(0,60)+'&quot;?'))return;
+  lg(r,ndLbl(r),'Xóa bản ghi thêm mới',(r.no!=='—'?r.no+' – ':'')+r.nm+' | '+r.nd,'');r.del=1;setDirty(true);toast('Đã xóa bản ghi thêm mới.');renderDet()}
 /* ===== Chỉnh trên bảng + lưu vết ===== */
 const FN={hf:'Hình thức xử lý văn bản được rà soát',m:'Lộ trình – tháng',y:'Lộ trình – năm',tc:'Tiêu chí rà soát'};
 function ndLbl(r){const g=ALL.filter(x=>x.gid===r.gid&amp;&amp;!x.del);return g.length>1?'ND'+(g.indexOf(r)+1):'(VB)'}
 function lg(r,nd,f,o,n){LOG.unshift({t:now(),who:UNITS[role],u:r.u,gid:r.gid,vb:r.no&amp;&amp;r.no!=='—'?r.no:r.nm,nd,f,o:o||'(trống)',n:n||'(trống)'})}
 function setHf(gid,v){if(!v)return;const rs=ALL.filter(x=>x.gid===gid&amp;&amp;!x.del),o=[...new Set(rs.map(x=>x.hf))].join(' / ');if(o===v)return;rs.forEach(x=>x.hf=v);lg(rs[0],'(VB)',FN.hf,o,v);setDirty(true);renderDet()}
 function setF(i,f,v){const r=ALL[i],o=r[f];if(o===v)return;r[f]=v;lg(r,ndLbl(r),FN[f],o,v);setDirty(true);renderDet()}
+/* ===== Sửa tên văn bản (BBH Linh–Lê 14/12: được sửa Tên VB). Sửa 1 dòng → mọi dòng cùng VB đổi theo; bắt buộc lý do; lưu lịch sử ===== */
+let nmI=null;
+function openNm(i){nmI=i;const r=ALL[i],k=ALL.filter(x=>x.gid===r.gid&amp;&amp;!x.del).length;
+  $('nm-info').innerHTML='VB: <b>'+esc(r.no&amp;&amp;r.no!=='—'?r.no:'(đề xuất ban hành mới)')+'</b>'+(k>1?' – áp dụng cho cả <b>'+k+'</b> dòng (nội dung) của văn bản này':'');
+  $('nm-v').value=r.nm;$('nm-why').value='';$('nm-og').textContent=r.src==='bc'?'Gốc: '+r.o.nm:'';$('nm-err').style.display='none';$('m-nm').classList.add('on')}
+function saveNm(){const r=ALL[nmI],v=$('nm-v').value.trim().replace(/\s+/g,' '),why=$('nm-why').value.trim(),err=t=>{$('nm-err').textContent=t;$('nm-err').style.display='block'};
+  if(!v)return err('Nhập tên văn bản.');if(v===r.nm)return err('Tên văn bản chưa thay đổi.');if(!why)return err('Nhập lý do sửa.');
+  const o=r.nm;ALL.filter(x=>x.gid===r.gid&amp;&amp;!x.del&amp;&amp;!x.xoa).forEach(x=>x.nm=v);lg(r,'(VB)','Tên văn bản',o,v+' (lý do: '+why+')');ALL.filter(x=>x.gid===r.gid&amp;&amp;!x.del&amp;&amp;!x.xoa&amp;&amp;!x.cwhy).forEach(x=>x.cwhy=why);
+  closeM('m-nm');setDirty(true);toast('Đã sửa tên văn bản.');renderDet()}
 let tcI=null;
 function openTc(i){tcI=i;const r=ALL[i];$('tc-info').innerHTML='<b>'+esc(r.no&amp;&amp;r.no!=='—'?r.no:r.nm)+'</b> – '+ndLbl(r)+' (chỉ áp dụng cho dòng này)';
   $('tc-list').innerHTML=TCS.map(t=>'<label><input type=&quot;checkbox&quot; value=&quot;'+esc(t)+'&quot;'+(r.tc.includes(t)?' checked':'')+'> '+esc(t)+'</label>').join('');
@@ -601,10 +644,10 @@ function unitOpts(){return role==='xa'?[UNITS.xa]:role==='tinh'?['UBND tỉnh H�
 const blankRow=()=>({par:null,lv:'',loai:'',cq:'',no:'',ng:'',nm:'',cc:'',nd:'',hf:'',m:'',y:'',tc:[],gc:''});
 const cpVB=(n,p)=>VBF.forEach(k=>n[k]=Array.isArray(p[k])?p[k].slice():p[k]);
 function openAdd(gid){addG=gid;AERR={};
-  if(gid){const rs=ALL.filter(x=>x.gid===gid&amp;&amp;!x.del),r=rs[0];A={hf:r.pl==='PL02'?(HF02.includes(r.hf)?r.hf:'Sửa đổi, bổ sung'):r.hf,u:r.u,why:r.why||'',rows:rs.map(x=>({par:null,lv:lvOf(x),loai:loaiOf(x),cq:x.cq||'',no:x.no==='—'?'':x.no,ng:x.ng||'',nm:x.nm,cc:x.cc||'',nd:x.nd,hf:x.hf,m:x.m,y:x.y,tc:x.tc.slice(),gc:x.gc||''}))};
+  if(gid){const rs=ALL.filter(x=>x.gid===gid&amp;&amp;!x.del&amp;&amp;!x.xoa),r=rs[0];A={hf:r.pl==='PL02'?(HF02.includes(r.hf)?r.hf:'Sửa đổi, bổ sung'):r.hf,u:r.u,why:r.why||'',rows:rs.map(x=>({par:null,lv:lvOf(x),loai:loaiOf(x),cq:x.cq||'',no:x.no==='—'?'':x.no,ng:x.ng||'',nm:x.nm,cc:x.cc||'',nd:x.nd,hf:x.hf,m:x.m,y:x.y,tc:x.tc.slice(),gc:x.gc||''}))};
     A.rows.forEach((x,j)=>{if(j)x.par=A.rows[0]})}
-  else{const us=unitOpts();if(!us.length){toast('Đơn vị đã xác nhận dữ liệu, không thêm VB được.');return}A={hf:'',u:us[0],why:'',rows:[]};A.rows=[blankRow()]}
-  $('a-ttl').textContent=gid?'Sửa văn bản thêm mới':'Thêm văn bản đề xuất xử lý';drawAdd();$('m-add').classList.add('on')}
+  else{const us=unitOpts();if(!us.length){toast('Đơn vị đã xác nhận dữ liệu, không thêm VB được.');return}A={hf:tab==='PL02'?'PL02':HF_AUTO[tab],u:us[0],why:'',rows:[]};A.rows=[blankRow()]}
+  $('a-ttl').textContent=(gid?'Sửa văn bản thêm mới':'Thêm văn bản')+' – '+PL_TTL[PL_OF(A.hf)];drawAdd();$('m-add').classList.add('on')}
 /* Bổ sung nội dung cho VB PL02 đã có trong danh sách (từ báo cáo): thông tin VB + (10) lấy theo VB và khóa; lưu vào cùng VB. ei = sửa 1 ND bổ sung. */
 function openAddNd(gid,ei){addG=null;AERR={};const vb=ALL.find(x=>x.gid===gid&amp;&amp;!x.del&amp;&amp;x.src==='bc')||ALL.find(x=>x.gid===gid&amp;&amp;!x.del);
   const P={lv:lvOf(vb),loai:loaiOf(vb),cq:vb.cq||'',no:vb.no,ng:vb.ng||'',nm:vb.nm,cc:vb.cc||'',hf:vb.hf};
@@ -649,10 +692,10 @@ function cell(c,r,i){const id='a-'+c.k+'-'+i,q=s=>esc(s).replace(/&quot;/g,'&amp
 function aTcAdd(i,v){if(!v)return;aSync();A.rows[i].tc.push(v);delete AERR['tc-'+i];drawAdd()}
 function aTcDel(i,k){aSync();A.rows[i].tc.splice(k,1);drawAdd()}
 function lockTxt(c,r){const v=c.t==='tc'?r.tc.map(t=>t.split(' - ')[0]).join('; '):r[c.k];
-  return'<div class=&quot;og&quot; title=&quot;'+(A.fix?'Theo văn bản trong danh sách':'Theo dòng '+(A.rows.indexOf(r.par)+1))+'&quot;>🔒 '+(esc(c.t==='area'&amp;&amp;v&amp;&amp;v.length>60?v.slice(0,60)+'…':v)||'—')+'</div>'}
+  return'<div class=&quot;og&quot; title=&quot;'+(A.fix?'Theo văn bản trong danh sách':'Theo dòng '+(A.rows.indexOf(r.par)+1))+'&quot;>'+(esc(c.t==='area'&amp;&amp;v&amp;&amp;v.length>60?v.slice(0,60)+'…':v)||'—')+'</div>'}
 function drawAdd(){
   const top='<div class=&quot;fr&quot; style=&quot;align-items:flex-end;gap:16px;margin-bottom:12px&quot;>'+
-    '<div class=&quot;fi&quot;><label>Hình thức xử lý<span class=&quot;req&quot;>*</span></label><select class=&quot;in&quot; style=&quot;min-width:260px&quot; onchange=&quot;aHf(this.value)&quot;'+(addG||A.fix?' disabled':'')+'><option value=&quot;&quot;>-- Chọn hình thức xử lý --</option>'+HF_TOP.map(x=>'<option value=&quot;'+x[0]+'&quot;'+(x[0]===A.hf||(x[0]==='PL02'&amp;&amp;HF02.includes(A.hf))?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div>'+
+    '<div class=&quot;fi&quot;><label>Phụ lục</label><div class=&quot;in&quot; style=&quot;min-width:260px;display:flex;align-items:center;background:#f5f5f5&quot;>'+esc(PL_TTL[PL_OF(A.hf)])+'</div></div>'+
     '<div class=&quot;fi&quot;><label>Cơ quan/Đơn vị báo cáo<span class=&quot;req&quot;>*</span></label><select class=&quot;in&quot; id=&quot;a-u&quot; style=&quot;min-width:220px&quot;'+(A.fix?' disabled':'')+'>'+(A.fix?[A.u]:unitOpts().concat(addG&amp;&amp;!unitOpts().includes(A.u)?[A.u]:[])).map(x=>'<option'+(x===A.u?' selected':'')+'>'+x+'</option>').join('')+'</select></div>'+
     '<div class=&quot;fi&quot; style=&quot;flex:1&quot;><label>Lý do thêm<span class=&quot;req&quot;>*</span></label><input class=&quot;in&quot; id=&quot;a-why&quot; style=&quot;width:100%&quot; value=&quot;'+esc(A.why).replace(/&quot;/g,'&amp;quot;')+'&quot; placeholder=&quot;VD: Bỏ sót khi báo cáo Tổng rà soát&quot;></div></div>';
   if(!A.hf){$('a-body').innerHTML=top+'<div class=&quot;og&quot;>Chọn hình thức xử lý để hiện bảng nhập theo mẫu PL02 / PL03 / PL04 / PL05 (giống màn Nhập kết quả rà soát).</div><div class=&quot;err&quot; id=&quot;a-err&quot;></div>';return}
@@ -685,14 +728,14 @@ function saveAdd(){aSync();const err=t=>{$('a-err').textContent=t;$('a-err').sty
   // Chặn trùng: Số, kí hiệu đã có trong danh sách chuẩn của cùng đơn vị (hoặc nhập 2 lần trong form)
   // PL02/04/05: so theo Số, kí hiệu. PL03 (không có số): so theo Tên VB đề xuất ban hành mới, chỉ trong PL03.
   {const isN=p==='PL03',fk=isN?'nm':'no',nz=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase(),seen={};let msg='';
-    A.rows.forEach((r,i)=>{if(r.par)return;const v=nz(r[fk]);if(!v)return;
-      const ex=ALL.find(x=>!x.del&amp;&amp;x.u===A.u&amp;&amp;(isN?x.pl==='PL03'&amp;&amp;nz(x.nm)===v:x.no&amp;&amp;x.no!=='—'&amp;&amp;nz(x.no)===v)&amp;&amp;(!addG||x.gid!==addG));
+    A.rows.forEach((r,i)=>{if(r.par||p==='PL02')return;const v=nz(r[fk]);if(!v)return;
+      const ex=ALL.find(x=>!x.del&amp;&amp;!x.xoa&amp;&amp;x.u===A.u&amp;&amp;x.pl===p&amp;&amp;(isN?nz(x.nm)===v:x.no&amp;&amp;x.no!=='—'&amp;&amp;nz(x.no)===v)&amp;&amp;(!addG||x.gid!==addG));
       const nm=isN?'&quot;'+r.nm.trim()+'&quot;':r.no.trim();
       if(ex){AERR[fk+'-'+i]=1;if(!msg)msg='VB '+nm+' đã có trong danh sách chuẩn (STT '+(STT[ex.gid]||'?')+', '+ex.pl+').'+(ex.pl==='PL02'&amp;&amp;ex.src==='bc'?' Muốn thêm nội dung thì bấm &quot;+ Bổ sung nội dung&quot; ở văn bản đó.':' Không thêm trùng.')}
       else if(seen[v]!=null){AERR[fk+'-'+i]=1;if(!msg)msg='VB '+nm+' nhập 2 lần.'+(p==='PL02'?' Muốn thêm nội dung cho cùng VB thì dùng &quot;+ ND&quot; ở dòng đầu.':'')}
       else seen[v]=i});
     if(msg){drawAdd();return err(msg)}}
-  let old=null;if(addG){old=ALL.filter(x=>x.gid===addG&amp;&amp;!x.del);old.forEach(x=>x.del=1)}
+  let old=null;if(addG){old=ALL.filter(x=>x.gid===addG&amp;&amp;!x.del&amp;&amp;!x.xoa);old.forEach(x=>x.del=1)}
   const GM=new Map();let first=true;
   A.rows.forEach(r=>{const key=r.par||r;if(!GM.has(key)){GM.set(key,first&amp;&amp;addG?addG:++GID);first=false}
     ALL.push({pl:p,src:'new',gid:GM.get(key),u:A.u,no:p==='PL03'?'—':r.no.trim(),loai:r.loai,cq:r.cq.trim(),ng:p==='PL03'?'':r.ng,nm:r.nm.trim(),lvc:r.lv,cc:r.cc,gc:r.gc,tc:r.tc.slice(),nd:r.nd.trim(),hf:p==='PL02'?r.hf:A.hf,m:r.m,y:r.y,raw:'',why:A.why,o:{hf:p==='PL02'?r.hf:A.hf,m:r.m,y:r.y,tc:r.tc.slice()}})});
@@ -712,16 +755,26 @@ function openSrc(i){const r=ALL[i];if(r.src==='new'){toast('VB thêm mới khi c
   const ttl={PL02:'PL02 – DMVB đề xuất sửa đổi, bổ sung',PL03:'PL03 – DMVB đề xuất ban hành mới',PL04:'PL04 – DMVB đề xuất bãi bỏ toàn bộ',PL05:'PL05 – DMVB đề xuất tạm ngưng hiệu lực toàn bộ'}[r.pl];
   const f=[['Mẫu biểu nguồn',ttl],['Cơ quan/Đơn vị báo cáo',r.u],['Trạng thái','Đã gửi'],['Lĩnh vực',lvOf(r)],['Loại văn bản',loaiOf(r)],['Cơ quan ban hành',r.cq]];
   if(r.pl!=='PL03')f.push(['Số, ký hiệu',r.no],['Ngày ban hành',r.ng||'—']);
-  f.push([r.pl==='PL03'?'Tên VB đề xuất ban hành mới':'Tên gọi / trích yếu',r.nm],['Căn cứ rà soát',r.cc||'—'],['Nội dung đề xuất xử lý',r.nd],['Hình thức xử lý',r.o.hf],[r.pl==='PL03'?'Lộ trình xây dựng, ban hành':'Lộ trình xử lý',r.raw||'(trống)'],['Tiêu chí rà soát',r.o.tc.join('; ')||'—']);
+  f.push([r.pl==='PL03'?'Tên VB đề xuất ban hành mới':'Tên gọi / trích yếu',(r.o&amp;&amp;r.o.nm)||r.nm],['Căn cứ rà soát',r.cc||'—'],['Nội dung đề xuất xử lý',r.nd],['Hình thức xử lý',r.o.hf],[r.pl==='PL03'?'Lộ trình xây dựng, ban hành':'Lộ trình xử lý',r.raw||'(trống)'],['Tiêu chí rà soát',r.o.tc.join('; ')||'—']);
   $('src-body').innerHTML='<div class=&quot;sel&quot;>Bản ghi trong báo cáo gốc – không bị thay đổi khi chuẩn hóa.</div><div class=&quot;kv&quot;>'+f.map(x=>'<div class=&quot;k&quot;>'+x[0]+'</div><div>'+esc(x[1])+'</div>').join('')+'</div>';
   $('m-src').classList.add('on')}
 /* ===== Lưu / Xác nhận ===== */
 let dirty=false;
 function setDirty(v){dirty=v;$('dirty').style.display=v?'':'none'}
-function saveAll(){if(!dirty){toast('Không có thay đổi cần lưu.');return}setDirty(false);toast('Đã lưu danh sách chuẩn.')}
-function confirmAll(){const own=myRows().filter(r=>ownUnits().includes(r.u)),nT=own.filter(r=>!r.m||!r.y).length;
-  if(nT){$('cf-body').innerHTML='<p style=&quot;color:#cf1322&quot;>Chưa xác nhận được. Còn:</p><ul style=&quot;margin:8px 0 0 18px&quot;>'+(nT?'<li><b>'+nT+'</b> nội dung chưa chọn lộ trình (tháng/năm).</li>':'')+'</ul>';
-    $('cf-foot').innerHTML='<button class=&quot;btn p&quot; onclick=&quot;closeM(\'m-cf\');chip=\'all\';$(\'q-yr\').value=\'(Chưa chọn)\';renderDet()&quot;>Xem dòng cần xử lý</button>';$('m-cf').classList.add('on');return}
+/* Lý do chỉnh (BBH Linh–Lê 14/12 mục 1.4.2): bản ghi từ báo cáo đã chỉnh (Hình thức / Lộ trình / Tiêu chí / Tên) phải có lý do – nhập 1 lần cho mỗi bản ghi, ngay ở cột Nguồn */
+const needWhy=r=>!r.xoa&amp;&amp;changed(r)&amp;&amp;!r.cwhy;
+function setWhy(i,v){const r=ALL[i],o=r.cwhy||'';v=v.trim();if(v===o)return;r.cwhy=v;lg(r,ndLbl(r),'Lý do chỉnh',o,v);setDirty(true);renderDet()}
+function blockMsg(own){const nT=own.filter(r=>!r.m||!r.y).length,nW=own.filter(needWhy).length,L=[];
+  if(nT)L.push('<li><b>'+nT+'</b> nội dung chưa chọn lộ trình (tháng/năm).</li>');if(nW)L.push('<li><b>'+nW+'</b> bản ghi đã chỉnh chưa nhập lý do chỉnh.</li>');return{nT,nW,L}}
+function goFix(){closeM('m-cf');chip='all';const own=myRows().filter(r=>ownUnits().includes(r.u)&amp;&amp;!r.xoa),f=own.find(needWhy)||own.find(r=>!r.m||!r.y);if(!f)return;
+  tab=f.pl;$('q-pl').value=tab;$('q-yr').value=needWhy(f)?'':'(Chưa chọn)';renderDet()}
+function saveAll(){if(!dirty){toast('Không có thay đổi cần lưu.');return}const own=myRows().filter(r=>visU(r.u)&amp;&amp;!r.xoa),b=blockMsg(own);
+  if(b.nW){$('cf-body').innerHTML='<p style=&quot;color:#cf1322&quot;>Chưa lưu được. Còn:</p><ul style=&quot;margin:8px 0 0 18px&quot;>'+b.L.filter(x=>/lý do/.test(x)).join('')+'</ul>';
+    $('cf-foot').innerHTML='<button class=&quot;btn p&quot; onclick=&quot;goFix()&quot;>Xem dòng cần xử lý</button>';$('m-cf').classList.add('on');return}
+  setDirty(false);toast('Đã lưu danh sách chuẩn.')}
+function confirmAll(){const own=myRows().filter(r=>ownUnits().includes(r.u)&amp;&amp;!r.xoa),b=blockMsg(own);
+  if(b.L.length){$('cf-body').innerHTML='<p style=&quot;color:#cf1322&quot;>Chưa xác nhận được. Còn:</p><ul style=&quot;margin:8px 0 0 18px&quot;>'+b.L.join('')+'</ul>';
+    $('cf-foot').innerHTML='<button class=&quot;btn p&quot; onclick=&quot;goFix()&quot;>Xem dòng cần xử lý</button>';$('m-cf').classList.add('on');return}
   $('cf-body').innerHTML=(dirty?'<p style=&quot;color:#d46b08;margin-bottom:8px&quot;>⚠ Có thay đổi chưa lưu. Hệ thống sẽ lưu trước khi xác nhận.</p>':'')+
    '<p>Xác nhận danh sách chuẩn của <b>'+ownUnits().join(', ')+'</b> (<b>'+own.length+'</b> nội dung)?</p><p style=&quot;margin-top:10px&quot;>Sau khi xác nhận, dữ liệu <b>bị khóa</b> và chuyển sang <b>Đề xuất xử lý</b>. Báo cáo gốc giữ nguyên.</p>';
   $('cf-foot').innerHTML='<button class=&quot;btn&quot; onclick=&quot;closeM(\'m-cf\')&quot;>Hủy</button><button class=&quot;btn p&quot; onclick=&quot;doConfirmAll()&quot;>Xác nhận</button>';$('m-cf').classList.add('on')}
