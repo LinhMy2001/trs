@@ -1110,8 +1110,8 @@ function saveX(){const r=D[xi],p=r.pl,m=XMODE,v=k=>$(k)?$(k).value.trim():'',err
   closeM('m-x');toast((EDIT?'Đã sửa cập nhật ':'Đã cập nhật ')+ks.length+' nội dung.');initSel();render()}
 function closeM(id){$(id).classList.remove('on')}
 function toast(s){const t=$('toast');t.innerHTML='<b>✔</b> '+s;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
-function menu(c){['xn','all','chua','da'].forEach(k=>$('mn-'+k).classList.toggle('on',k===c));const x=c==='xn';$('xn').style.display=x?'block':'none';document.querySelector('.ct').style.display=x?'none':'';if(!x){chip=c;render()}history.replaceState(null,'',c==='all'?location.pathname:'#'+c)}
+function menu(c){['xn','all','chua','da'].forEach(k=>$('mn-'+k).classList.toggle('on',k===c));const x=c==='xn';$('xn').style.display=x?'block':'none';document.querySelector('.ct').style.display=x?'none':'';if(!x){chip=c;render()}history.replaceState(null,'',c==='xn'?location.pathname:'#'+c)}
 initSel();render();
-if(['xn','chua','da'].includes(location.hash.slice(1)))menu(location.hash.slice(1));
+{const h=location.hash.slice(1);menu(['all','chua','da'].includes(h)?h:'xn')} /* Mặc định mở Chuẩn hóa dữ liệu */
 </script>
 </body></html>
