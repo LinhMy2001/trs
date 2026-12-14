@@ -741,7 +741,7 @@ renderDet();
 
     <div class="card">
       <div class="ttl">Danh mục VBQPPL đề xuất xử lý theo kết quả Tổng rà soát
-        <span class="info" data-tip="Danh sách VB đã được đơn vị xác nhận ở menu Chuẩn hóa dữ liệu. Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa. Cảnh báo trước hạn 15 ngày.">i</span>
+        <span class="info" data-tip="Danh sách VB đã được đơn vị xác nhận ở menu Chuẩn hóa dữ liệu. Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung. Cảnh báo trước hạn 15 ngày.">i</span>
       </div>
       <div class="fr">
         <div class="fi"><label>Năm<span class="req">*</span></label><select class="in" style="min-width:100px"><option>2025</option></select></div>
@@ -848,6 +848,10 @@ const EXT=[
  {dv:'Vụ Kế hoạch - Tài chính',lv:'Giáo dục, đào tạo',tc:TC5,cq:'Bộ Giáo dục và Đào tạo',ng:'20/05/2022',cc:'(dữ liệu giả)'}
 ];
 D.forEach((r,i)=>Object.assign(r,EXT[i]));
+// Lộ trình, Tiêu chí lưu THEO TỪNG NỘI DUNG (như danh sách chuẩn). Hạn xử lý tính theo từng ND (chốt 14/12). Dữ liệu giả.
+D.forEach(r=>r.nd.forEach(n=>{if(n.m==null)n.m=r.m;if(n.y==null)n.y=r.y;if(n.raw==null)n.raw=r.raw;if(n.tc==null)n.tc=r.tc}));
+Object.assign(D[1].nd[0],{tc:TC2});Object.assign(D[1].nd[1],{m:12,y:2026,raw:'Tháng 12/2026',tc:TC5});
+Object.assign(D[2].nd[1],{m:3,y:2027,raw:'Quý I/2027',tc:TC1});
 // Kết quả giả lập từ CSDLQG (API 23D – tìm VB theo nhiều điều kiện). Dữ liệu giả.
 const DB=[
  {no:'15/2026/NĐ-CP',ng:'10/11/2026',cq:'Chính phủ',ten:'Nghị định sửa đổi, bổ sung Nghị định 110/2020/NĐ-CP (dữ liệu giả)',hl:'01/01/2027'},
@@ -872,22 +876,27 @@ D[7].sug={no:'05/2027/QĐ-TTg',qh:'bãi bỏ',up:'16/12/2026'};
 const $=id=>document.getElementById(id);
 let chip='all';
 const LT=y=>y<=2027?''+y:y<=2030?'2028–2030':'Sau 2030';
-const due=r=>new Date(r.y,r.m-1,1);
-const days=r=>Math.round((due(r)-TODAY)/864e5);
+// Hạn xử lý THEO TỪNG NỘI DUNG: n = 1 nội dung (có m, y). ND đã cập nhật → không có hạn.
+const due=n=>new Date(n.y,n.m-1,1);
+const days=n=>Math.round((due(n)-TODAY)/864e5);
+const hanN=n=>{if(n.x)return'';const d=days(n);return d<0?'over':d<=15?'soon':'ok'};
 const nDone=r=>r.nd.filter(n=>n.x).length;
 const isDone=r=>nDone(r)>0;               // chốt: còn ND chưa xử lý vẫn tính Đã xử lý
 const hasSug=r=>!!r.sug&&nDone(r)<r.nd.length;
 const conND=r=>isDone(r)&&nDone(r)<r.nd.length;
-function hanSt(r){if(isDone(r))return'';const d=days(r);return d<0?'over':d<=15?'soon':'ok'}
+// VB Quá hạn / Sắp đến hạn khi có ≥1 ND Quá hạn / Sắp đến hạn (dùng cho chip lọc nhanh)
+const hasH=s=>r=>r.nd.some(n=>hanN(n)===s);
+function hanSt(r){const s=r.nd.map(hanN);return s.includes('over')?'over':s.includes('soon')?'soon':''}
 const fmt=d=>('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
 
 /* ---------- Ô cấp VB (gộp dòng) ---------- */
 const cVB=r=>{const i=D.indexOf(r);return r.no?'<span class="vbl" onclick="openSrc('+i+')">'+r.no+'</span><div class="small">'+r.ten+'</div>':'<span class="vbl" onclick="openSrc('+i+')">'+r.ten+'</span><div class="nd">(đề xuất ban hành mới)</div>'};
 const cHF=r=>r.pl==='PL02'?r.hf:r.hf;
 const clamp=s=>'<div class="clamp">'+s+'</div>'+(s.length>140?'<span class="more" onclick="this.previousElementSibling.classList.toggle(\'open\');this.textContent=this.textContent===\'Xem thêm\'?\'Thu gọn\':\'Xem thêm\'">Xem thêm</span>':'');
-const cLT=r=>'<b>'+('0'+r.m).slice(-2)+'/'+r.y+'</b><div class="nd">NSD nhập: "'+r.raw+'"</div>';
-function cHan(r){if(isDone(r))return'<span class="muted">—</span>';const hs=hanSt(r),d=days(r);
-  return'<div class="han"><div class="d">'+fmt(due(r))+'</div>'+(hs==='over'?'<span class="tag red">Quá hạn '+(-d)+' ngày</span>':hs==='soon'?'<span class="tag org">Còn '+d+' ngày</span>':'<span class="tag">Trong hạn</span>')+'</div>'}
+const cLT=(r,k)=>{const n=r.nd[k];return'<b>'+('0'+n.m).slice(-2)+'/'+n.y+'</b><div class="nd">NSD nhập: "'+n.raw+'"</div>'};
+const cTC=(r,k)=>r.nd[k].tc;
+function cHan(r,k){const n=r.nd[k];if(n.x)return'<span class="muted">—</span>';const hs=hanN(n),d=days(n);
+  return'<div class="han"><div class="d">'+fmt(due(n))+'</div>'+(hs==='over'?'<span class="tag red">Quá hạn '+(-d)+' ngày</span>':hs==='soon'?'<span class="tag org">Còn '+d+' ngày</span>':'<span class="tag">Trong hạn</span>')+'</div>'}
 const DONE={PL02:'Đã xử lý',PL03:'Đã ban hành',PL04:'Đã bãi bỏ',PL05:'Đã tạm ngưng'},NOT={PL02:'Chưa xử lý',PL03:'Chưa ban hành',PL04:'Chưa bãi bỏ',PL05:'Chưa tạm ngưng'};
 // Tình trạng xử lý xét theo VB (như CĐ): chưa cập nhật ND nào = Chưa; ≥1 ND Không xử lý = Không xử lý; ≥1 ND Giải trình = Giải trình; còn lại = Đã xử lý
 const stOf=r=>!isDone(r)?'chua':r.nd.some(n=>n.x&&n.x.kind==='kxl')?'kxl':r.nd.some(n=>n.x&&n.x.kind==='gt')?'gt':'da';
@@ -908,7 +917,7 @@ const cAct=(r,k)=>{const i=D.indexOf(r);return r.nd[k].x?'<span class="muted sma
 /* ---------- Cột theo PL: [tiêu đề, hàm, min-width, theo ND?] ---------- */
 const XH=l=>l+'<div class="nd">(Số, ký hiệu + Ngày BH + CQBH + Tên)</div>';
 // Bảng gộp PL02–05: khung Mẫu 3 + Tiêu chí; thêm Đơn vị, Lĩnh vực, Loại VB (rule gộp chốt 06/12)
-const COLS_GOP=[['Đơn vị báo cáo',r=>r.dv,150],['Lĩnh vực',r=>r.lv,120],['Loại văn bản',r=>LOAI[r.g],150],['Văn bản được đề xuất xử lý',cVB,220],['Nội dung đề xuất xử lý',cNDc,260,1],['Tiêu chí rà soát',r=>r.tc,170],['Hình thức xử lý văn bản',cHF,120],['Lộ trình đề xuất xử lý',cLT,120],['Hạn xử lý',cHan,120],['Tình trạng xử lý',cTT,100],[XH('Văn bản xử lý'),cX,230,1],['Nội dung đã xử lý',cNDX,180,1],['Thời điểm có hiệu lực',cHL,100,1],['Thao tác',cAct,110,1]];
+const COLS_GOP=[['Đơn vị báo cáo',r=>r.dv,150],['Lĩnh vực',r=>r.lv,120],['Loại văn bản',r=>LOAI[r.g],150],['Văn bản được đề xuất xử lý',cVB,220],['Hình thức xử lý văn bản',cHF,120],['Nội dung đề xuất xử lý',cNDc,260,1],['Tiêu chí rà soát',cTC,170,1],['Lộ trình đề xuất xử lý',cLT,120,1],['Hạn xử lý',cHan,120,1],['Tình trạng xử lý',cTT,100],[XH('Văn bản xử lý'),cX,230,1],['Nội dung đã xử lý',cNDX,180,1],['Thời điểm có hiệu lực',cHL,100,1],['Thao tác',cAct,110,1]];
 const COLS={
  PL02:[['Văn bản được rà soát',cVB,230],['Nội dung đề xuất xử lý',cNDt,240,1],['Hình thức xử lý',r=>r.hf,110],['Lộ trình xử lý',cLT,110],['Hạn xử lý',cHan,120],['Tình trạng xử lý',cTT,100],[XH('Văn bản xử lý'),cX,230,1],['Nội dung đã xử lý',cNDX,180,1],['Thời điểm có hiệu lực',cHL,100,1],['Thao tác',cAct,90,1]],
  PL03:[['Văn bản đề xuất ban hành mới',cVB,240],['Dự kiến phạm vi điều chỉnh',cNDt,240,1],['Lộ trình xây dựng, ban hành',cLT,110],['Hạn xử lý',cHan,120],['Tình trạng',cTT,100],[XH('Văn bản đã ban hành'),cX,230,1],['Thời điểm có hiệu lực',cHL,100,1],['Thao tác',cAct,90,1]],
@@ -917,25 +926,27 @@ const COLS={
 };
 
 function base(){const dv=$('f-dv').value,lv=$('f-lv').value,lo=$('f-loai').value,hf=$('f-hf').value,lt=$('f-lt').value,kw=$('f-kw').value.toLowerCase();
-  return D.filter(r=>(!dv||r.dv===dv)&&(!lv||r.lv===lv)&&(!lo||LOAI[r.g]===lo)&&(!hf||r.hf===hf)&&(!lt||LT(r.y)===lt)&&(!kw||(r.no+r.ten).toLowerCase().includes(kw)))}
+  return D.filter(r=>(!dv||r.dv===dv)&&(!lv||r.lv===lv)&&(!lo||LOAI[r.g]===lo)&&(!hf||r.hf===hf)&&(!lt||r.nd.some(n=>LT(n.y)===lt))&&(!kw||(r.no+r.ten).toLowerCase().includes(kw)))}
 function sel(id,fn,vals){const cur=$(id).value;$(id).innerHTML='<option value=""></option>'+vals.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+' ('+D.filter(fn(v)).length+')</option>').join('')}
 function initSel(){sel('f-dv',v=>r=>r.dv===v,[...new Set(D.map(r=>r.dv))]);
   sel('f-lv',v=>r=>r.lv===v,[...new Set(D.map(r=>r.lv))]);
   sel('f-loai',v=>r=>LOAI[r.g]===v,[...new Set(D.map(r=>LOAI[r.g]))]);
   sel('f-hf',v=>r=>r.hf===v,[...new Set(D.map(r=>r.hf))]);
-  sel('f-lt',v=>r=>LT(r.y)===v,['2026','2027','2028–2030','Sau 2030'])}
+  sel('f-lt',v=>r=>r.nd.some(n=>LT(n.y)===v),['2026','2027','2028–2030','Sau 2030'])}
 function render(){
   const b=base();
-  const ov=D.filter(r=>hanSt(r)==='over').length,so=D.filter(r=>hanSt(r)==='soon').length;
+  // Cảnh báo đếm theo nội dung, kèm số VB
+  const ALLN=D.flatMap(r=>r.nd),cN=s=>ALLN.filter(n=>hanN(n)===s).length,cV=s=>D.filter(r=>r.nd.some(n=>hanN(n)===s)).length;
+  const ov=cN('over'),so=cN('soon');
   $('alert').style.display=(ov||so)?'':'none';
-  $('alert').innerHTML='<div class="t"><span class="ic2">⚠</span><div>Đơn vị có <b class="r">'+ov+' VB quá hạn xử lý</b>, <b class="o">'+so+' VB sắp đến hạn</b> (trong 15 ngày tới).<div class="nd">Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa.</div></div></div>'+
+  $('alert').innerHTML='<div class="t"><span class="ic2">⚠</span><div>Đơn vị có <b class="r">'+ov+' nội dung quá hạn xử lý ('+cV('over')+' VB)</b>, <b class="o">'+so+' nội dung sắp đến hạn ('+cV('soon')+' VB)</b> (trong 15 ngày tới).<div class="nd">Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung.</div></div></div>'+
    '<div class="acts"><button class="btn" onclick="setChip(\'over\')">Xem VB quá hạn</button><button class="btn" onclick="setChip(\'soon\')">Xem VB sắp đến hạn</button></div>';
   const st=s=>r=>stOf(r)===s;
-  const cnt={all:b.length,chua:b.filter(st('chua')).length,da:b.filter(st('da')).length,kxl:b.filter(st('kxl')).length,gt:b.filter(st('gt')).length,over:b.filter(r=>hanSt(r)==='over').length,soon:b.filter(r=>hanSt(r)==='soon').length,conND:b.filter(conND).length};
+  const cnt={all:b.length,chua:b.filter(st('chua')).length,da:b.filter(st('da')).length,kxl:b.filter(st('kxl')).length,gt:b.filter(st('gt')).length,over:b.filter(hasH('over')).length,soon:b.filter(hasH('soon')).length,conND:b.filter(conND).length};
   const C=[['all','Tất cả'],['chua','Chưa xử lý'],['da','Đã xử lý'],['kxl','Không xử lý'],['gt','Giải trình'],null,['over','Quá hạn','red'],['soon','Sắp đến hạn','org']];
   C.push(null,['conND','Còn nội dung chưa cập nhật']);
   $('chips').innerHTML=C.map(c=>c?'<span class="chip '+(c[2]||'')+(chip===c[0]?' on':'')+'" onclick="setChip(\''+c[0]+'\')">'+c[1]+'<b>('+cnt[c[0]]+')</b></span>':'<span class="sep"></span>').join('');
-  const f={all:()=>true,chua:st('chua'),da:st('da'),kxl:st('kxl'),gt:st('gt'),over:r=>hanSt(r)==='over',soon:r=>hanSt(r)==='soon',conND}[chip];
+  const f={all:()=>true,chua:st('chua'),da:st('da'),kxl:st('kxl'),gt:st('gt'),over:hasH('over'),soon:hasH('soon'),conND}[chip];
   // rule D: theo thứ tự danh mục Loại VB → PL02→PL05 → thứ tự bản ghi
   const rows=b.filter(f).sort((a,c)=>a.g-c.g||a.pl.localeCompare(c.pl)||D.indexOf(a)-D.indexOf(c));
   const cols=COLS_GOP,nc=cols.length+1;
@@ -943,11 +954,13 @@ function render(){
   $('tot').textContent=rows.length;$('tot2').textContent='('+nXL+' VB đề xuất xử lý + '+nMoi+' VB đề xuất ban hành mới · '+nND+' nội dung)';
   $('head').innerHTML='<tr><th style="width:44px">STT</th>'+cols.map(c=>'<th style="min-width:'+(c[2]||80)+'px">'+c[0]+'</th>').join('')+'</tr>';
   let h='',n=0;
+  // Lọc Lộ trình: chỉ hiện các ND khớp. Đánh dấu Quá hạn / Sắp đến hạn theo từng dòng ND.
+  const ltv=$('f-lt').value;
   rows.forEach(r=>{
-    n++;const k=r.nd.length,cls=hanSt(r);
-    for(let i=0;i<k;i++){
-      h+='<tr class="'+cls+(i?' sub':'')+'">'+(i?'':'<td class="num" rowspan="'+k+'">'+n+'</td>')+
-        cols.map(c=>c[3]?'<td>'+c[1](r,i)+'</td>':(i?'':'<td rowspan="'+k+'">'+c[1](r)+'</td>')).join('')+'</tr>'}
+    n++;const ks=r.nd.map((x,j)=>j).filter(j=>!ltv||LT(r.nd[j].y)===ltv),k=ks.length;
+    ks.forEach((i,j)=>{
+      h+='<tr class="'+hanN(r.nd[i])+(j?' sub':'')+'">'+(j?'':'<td class="num" rowspan="'+k+'">'+n+'</td>')+
+        cols.map(c=>c[3]?'<td>'+c[1](r,i)+'</td>':(j?'':'<td rowspan="'+k+'">'+c[1](r)+'</td>')).join('')+'</tr>'})
   });
   h+=rows.length?'<tr class="tot"><td colspan="'+nc+'">Tổng số: '+nXL+' văn bản đề xuất xử lý + '+nMoi+' văn bản đề xuất ban hành mới ('+nND+' nội dung)</td></tr>':'<tr><td colspan="'+nc+'" style="text-align:center;padding:30px" class="muted">Không có văn bản phù hợp điều kiện lọc</td></tr>';
   $('body').innerHTML=h;
@@ -961,7 +974,7 @@ function openSrc(i){const r=D[i],kv=(k,v)=>'<div class="k">'+k+'</div><div>'+(v|
     kv('Đơn vị báo cáo',r.dv)+kv('Lĩnh vực',r.lv)+kv('Loại văn bản',LOAI[r.g])+kv('Cơ quan ban hành',r.cq)+
     (r.pl==='PL03'?kv('Tên VB đề xuất ban hành mới',r.ten):kv('Số, ký hiệu',r.no)+kv('Ngày ban hành',r.ng)+kv('Tên gọi / Trích yếu',r.ten))+
     kv('Căn cứ rà soát',r.cc)+kv(SRCF[r.pl],r.nd.map((n,k)=>cNDt(r,k)).join('<br>'))+
-    (r.pl==='PL02'?kv('Hình thức xử lý văn bản',r.hf):'')+kv('Lộ trình (NSD nhập)',r.raw)+kv('Tiêu chí rà soát',r.tc)+'</div>';
+    (r.pl==='PL02'?kv('Hình thức xử lý văn bản',r.hf):'')+kv('Lộ trình (NSD nhập)',r.nd.map((n,k)=>(r.nd.length>1?'ND'+(k+1)+': ':'')+n.raw).join('<br>'))+kv('Tiêu chí rà soát',r.nd.map((n,k)=>(r.nd.length>1?'ND'+(k+1)+': ':'')+n.tc).join('<br>'))+'</div>';
   $('m-src').classList.add('on')}
 
 /* ---------- Form cập nhật theo TỪNG NỘI DUNG (như CĐ): radio Xử lý / Không xử lý / Giải trình ---------- */
@@ -974,7 +987,7 @@ let xsrc='tay';
 const FNOTE='Không bắt buộc. VD: văn bản chỉ đạo liên quan.';
 function openX(i,k){xi=i;XK=k;EDIT=null;const r=D[i],p=r.pl;
   $('x-ttl').textContent='Cập nhật '+LB[p];
-  $('x-info').innerHTML=PLN[p]+'<br><b>'+(r.no||'Chưa có số, ký hiệu')+'</b> – '+r.ten+'<div class="nd">Hình thức: '+r.hf+' · Lộ trình: '+('0'+r.m).slice(-2)+'/'+r.y+' · '+r.nd.length+' nội dung đề xuất, đã cập nhật '+nDone(r)+'</div>';
+  $('x-info').innerHTML=PLN[p]+'<br><b>'+(r.no||'Chưa có số, ký hiệu')+'</b> – '+r.ten+'<div class="nd">Hình thức: '+r.hf+' · '+(r.nd.length>1?'ND'+(k+1)+' – ':'')+'Lộ trình: '+('0'+r.nd[k].m).slice(-2)+'/'+r.nd[k].y+' (hạn '+fmt(due(r.nd[k]))+') · '+r.nd.length+' nội dung đề xuất, đã cập nhật '+nDone(r)+'</div>';
   $('x-form').innerHTML=F('x-no','Số, ký hiệu','VD: 30/2026/TT-BGDĐT',false,p!=='PL03')+
     '<div class="fi"><label>Loại văn bản<span class="req">*</span></label><select class="in" id="x-lo"><option value=""></option>'+LOAI_X.map(v=>'<option>'+v+'</option>').join('')+'</select></div>'+
     F('x-cq','Cơ quan ban hành','Nhập cơ quan ban hành')+F('x-ng','Ngày ban hành','dd/mm/yyyy')+
