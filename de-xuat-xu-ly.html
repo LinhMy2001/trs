@@ -1264,7 +1264,7 @@ renderDet();
     </div>
     <div class="err" id="x-err">Nhập đủ các trường bắt buộc.</div>
   </div>
-  <div class="mf"><button class="btn ht" onclick="htX()" title="Nhấn Lưu trước khi Hoàn thành">✔ Hoàn thành</button><button class="btn" onclick="closeM('m-x')">Hủy</button><button class="btn p" onclick="saveX()">Lưu</button></div>
+  <div class="mf"><button class="btn" onclick="closeM('m-x')">Hủy</button><button class="btn p" onclick="saveX()">Lưu</button></div>
 </div></div>
 
 <!-- Modal: bản ghi gốc (mô phỏng mở Tra cứu dữ liệu rà soát) -->
@@ -1281,11 +1281,20 @@ renderDet();
   <div class="mb"><table class="ndt"><thead><tr><th style="width:44px">STT</th><th style="width:130px">Thời gian</th><th style="width:170px">Tài khoản</th><th style="width:120px">Thao tác</th><th>Nội dung</th></tr></thead><tbody id="h-body"></tbody></table></div>
   <div class="mf"><button class="btn" onclick="closeM('m-hist')">Đóng</button></div>
 </div></div>
+<!-- Modal: Tỉnh / Bộ Hoàn thành danh sách VB theo Đơn vị gửi (KH 21/12: xã chỉ Lưu; tỉnh Hoàn thành list của xã thì dữ liệu mới được công nhận) -->
+<div class="mk" id="m-htl"><div class="md" style="width:820px">
+  <div class="mh"><span>Hoàn thành danh sách văn bản</span> <span class="lnk" onclick="closeM('m-htl')">✕</span></div>
+  <div class="mb"><div class="nd" style="margin-bottom:8px">Chọn đơn vị gửi để hoàn thành danh sách (PL02 – PL05). Chỉ hoàn thành văn bản đã cập nhật đủ mọi nội dung. Sau khi hoàn thành, dữ liệu được công nhận và đơn vị không sửa được.</div>
+  <table class="ndt"><thead><tr><th style="width:40px"><input type="checkbox" id="htl-all" onchange="document.querySelectorAll('.htl-u:not([disabled])').forEach(c=>c.checked=this.checked);htlSum()"></th><th>Đơn vị gửi</th><th style="width:130px">VB đủ điều kiện<div class="nd">(đã cập nhật đủ ND)</div></th><th style="width:130px">VB còn ND<div class="nd">chưa cập nhật</div></th><th style="width:110px">VB đã<div class="nd">Hoàn thành</div></th><th style="width:130px">Lưu gần nhất</th></tr></thead><tbody id="htl-body"></tbody></table>
+  <div id="htl-sum" class="x-lbl" style="margin-top:8px"></div>
+  <div class="err" id="htl-err">Chọn ít nhất 1 đơn vị có văn bản đủ điều kiện.</div></div>
+  <div class="mf"><button class="btn" onclick="closeM('m-htl')">Hủy</button><button class="btn p" onclick="saveHTL()">✔ Hoàn thành</button></div>
+</div></div>
 <!-- Modal: BTP trả lại VB đã hoàn thành -->
 <div class="mk" id="m-tl"><div class="md" style="width:520px">
   <div class="mh"><span>Trả lại <b id="tl-n"></b> văn bản</span> <span class="lnk" onclick="closeM('m-tl')">✕</span></div>
   <div class="mb"><div class="fi full"><label>Lý do trả lại<span class="req">*</span></label><textarea class="in" id="tl-ly" style="height:70px;padding:6px 10px" placeholder="VD: Văn bản xử lý chưa đúng số, ký hiệu"></textarea></div>
-  <div class="nd">VB được trả lại chuyển về trạng thái Bị trả lại; đơn vị sửa được và Hoàn thành lại.</div>
+  <div class="nd">VB được trả lại chuyển về trạng thái Bị trả lại; đơn vị sửa được, UBND tỉnh (Bộ) Hoàn thành lại.</div>
   <div class="err" id="tl-err">Nhập lý do trả lại.</div></div>
   <div class="mf"><button class="btn" onclick="closeM('m-tl')">Hủy</button><button class="btn p" onclick="saveTL()">Trả lại</button></div>
 </div></div>
@@ -1389,7 +1398,7 @@ const XM={},HT={},VM={},XG={};let XMI=false;
 const dmK=(pl,no,t)=>pl+'|'+(no&&no!=='—'?no:(t||'').slice(0,20).toLowerCase());
 const DMI={};DEMO.forEach(r=>DMI[dmK(r.pl,r.no,r.ten)]=r);
 function gOf(lo){let k=Object.keys(LOAI).find(k=>LOAI[k]===lo);if(!k){k=String(10+Object.keys(LOAI).length);LOAI[k]=lo}return +k}
-const SQ="(()=>{if(!SAVED)snap();const own=role==='btp'?null:[UNITS[role]];return{role,rows:ALL.map((r,i)=>{const s=SAVED.get(r);if(!s||!/PL0[2-5]/.test(r.pl))return null;const o=r.o||{},lt=s.m===o.m&&s.y===o.y;return{i,pl:r.pl,u:r.u,gid:r.gid,no:r.no,nm:s.nm,nd:r.nd,hf:s.hf,m:s.m,y:s.y,tc:s.tc,raw:lt?(r.raw||''):'',cq:r.cq,ng:r.ng,cc:r.cc,lv:lvOf(r),lo:loaiOf(r),xl:!!r.xl,gone:!!(s.xoa||s.del),own:!own||own.includes(r.u)}}).filter(Boolean)}})()";
+const SQ="(()=>{if(!SAVED)snap();const own=role==='btp'?null:[UNITS[role]];return{role,rows:ALL.map((r,i)=>{const s=SAVED.get(r);if(!s||!/PL0[2-5]/.test(r.pl))return null;const o=r.o||{},lt=s.m===o.m&&s.y===o.y;return{i,pl:r.pl,u:r.u,gid:r.gid,no:r.no,nm:s.nm,nd:r.nd,hf:s.hf,m:s.m,y:s.y,tc:s.tc,raw:lt?(r.raw||''):'',cq:r.cq,ng:r.ng,cc:r.cc,lv:lvOf(r),lo:loaiOf(r),xl:!!r.xl,gone:!!(s.xoa||s.del),own:!own||own.includes(r.u),vx:role==='tinh'&&XA_OF_TINH.includes(r.u)}}).filter(Boolean)}})()";
 function syncDX(){let s;try{s=$('xn').contentWindow.eval(SQ)}catch(e){return false}if(!s||!s.rows)return false;
   if(XMI)D.forEach(r=>{(VM[r.gid]=VM[r.gid]||{}).sug=r.sug;r.nd.forEach(n=>{if(n.x)XM[n.k]=n.x;else delete XM[n.k]})});
   else{XMI=true;const seen={};
@@ -1399,12 +1408,13 @@ function syncDX(){let s;try{s=$('xn').contentWindow.eval(SQ)}catch(e){return fal
         XM[q.i]={kind:'',no:String(g).padStart(2,'0')+'/2026/'+(nq?'NQ-HĐND':'QĐ-UBND'),ng:'10/12/2026',cq:nq?q.cq:q.u,ten:(nq?'Nghị quyết':'Quyết định')+' sửa đổi, bổ sung '+q.no,hl:'01/01/2027',ndx:'',src:'tay',lo:nq?'Nghị quyết của HĐND':'Quyết định của UBND',gid:g}}});
     /* demo Bộ: 1 ND đã xử lý (VB trong CSDLQG), 1 VB Chưa xử lý có lý do */
     s.rows.filter(q=>q.no==='12/2021/QĐ-UBND').forEach(q=>delete XM[q.i]); // demo: VB 3 ND chưa cập nhật để test
+    {const f3=s.rows.find(q=>q.no==='08/2019/QĐ-UBND');if(f3&&!XM[f3.i])XM[f3.i]={kind:'cxl',gc:'Chờ hướng dẫn của UBND tỉnh',gid:++GID}} // demo: VB xã đã cập nhật đủ → tỉnh Hoàn thành danh sách được
     const f1=s.rows.find(q=>q.no==='103/2022/NĐ-CP');if(f1&&!XM[f1.i])XM[f1.i]=Object.assign({kind:'',ndx:'',src:'db',gid:++GID},DB[1]);
     const f2=s.rows.find(q=>q.no==='26/2014/QĐ-TTg');if(f2&&!XM[f2.i])XM[f2.i]={kind:'cxl',gc:'Chờ Luật Giáo dục đại học (sửa đổi) có hiệu lực',gid:++GID}}
   s.rows.filter(q=>q.gone).forEach(q=>{delete XM[q.i];delete HT[q.i]});
   D.length=0;const G={};
-  s.rows.filter(q=>q.own&&!q.gone).forEach(q=>{const key=q.gid;let r=G[key];
-    if(!r){const v=VM[q.gid]||{};r=G[key]={pl:q.pl,gid:q.gid,g:gOf(q.lo),no:q.no==='—'?'':q.no,ten:q.nm,hf:q.hf,u:q.u,dv:v.dv||q.u,lv:q.lv,cq:q.cq||'',ng:q.ng||v.ng||'',cc:q.cc||v.cc||'',sug:v.sug||null,nd:[]};D.push(r)}else if(!r.hf.split('; ').includes(q.hf))r.hf+='; '+q.hf;
+  s.rows.filter(q=>(q.own||q.vx)&&!q.gone).forEach(q=>{const key=q.gid;let r=G[key];
+    if(!r){const v=VM[q.gid]||{};r=G[key]={pl:q.pl,gid:q.gid,ro:!q.own,g:gOf(q.lo),no:q.no==='—'?'':q.no,ten:q.nm,hf:q.hf,u:q.u,dv:v.dv||q.u,lv:q.lv,cq:q.cq||'',ng:q.ng||v.ng||'',cc:q.cc||v.cc||'',sug:v.sug||null,nd:[]};D.push(r)}else if(!r.hf.split('; ').includes(q.hf))r.hf+='; '+q.hf;
     r.nd.push({k:q.i,t:q.nd,hf:q.hf,m:+q.m||null,y:+q.y||null,raw:q.raw,tc:(q.tc||[]).join('; '),htnd:HT[q.i]||'',x:XM[q.i]||null})});
   $('dx-role').value=s.role;return true}
 function dxRole(v){const b=$('xn').contentWindow.document.querySelector('#role button[data-r="'+v+'"]');if(b)b.click();syncDX();reset()}
@@ -1416,8 +1426,8 @@ let chip='all',ALCL=true; /* banner hạn: mặc định thu gọn */
 const HTS={2:{st:'ht',ng:'18/12/2026'},6:{st:'ht',ng:'19/12/2026'}};
 let SEL=new Set(),LASTR=[];
 /* Lịch sử theo VB (key gid): [{t,u,a,d}] – demo */
-const LOG={2:[{t:'10/12/2026 09:15',u:'UBND xã Phú Lâm',a:'Cập nhật',d:'ND1: Đã xử lý bởi 02/2026/NQ-HĐND'},{t:'18/12/2026 16:02',u:'UBND xã Phú Lâm',a:'Hoàn thành',d:'Công khai cho Bộ Tư pháp'}],
-  6:[{t:'12/12/2026 10:30',u:'UBND tỉnh Hòa An',a:'Cập nhật',d:'ND1: Đã xử lý bởi 06/2026/QĐ-UBND'},{t:'19/12/2026 08:40',u:'UBND tỉnh Hòa An',a:'Hoàn thành',d:'Công khai cho Bộ Tư pháp'}]};
+const LOG={2:[{t:'10/12/2026 09:15',u:'UBND xã Phú Lâm',a:'Cập nhật',d:'ND1: Đã xử lý bởi 02/2026/NQ-HĐND'},{t:'18/12/2026 16:02',u:'UBND tỉnh Hòa An',a:'Hoàn thành',d:'Công nhận dữ liệu – UBND tỉnh Hòa An hoàn thành danh sách UBND xã Phú Lâm'}],
+  6:[{t:'12/12/2026 10:30',u:'UBND tỉnh Hòa An',a:'Cập nhật',d:'ND1: Đã xử lý bởi 06/2026/QĐ-UBND'},{t:'19/12/2026 08:40',u:'UBND tỉnh Hòa An',a:'Hoàn thành',d:'Công nhận dữ liệu – UBND tỉnh Hòa An hoàn thành danh sách UBND tỉnh Hòa An'}]};
 const nowT=()=>{const d=new Date();return TDS+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};
 const logH=(g,a,d,u)=>{const r=D.find(x=>x.gid===g);(LOG[g]=LOG[g]||[]).push({t:nowT(),u:u||(r?r.dv:''),a,d})};
 function openHist(){const r=D[xi],L=(LOG[r.gid]||[]).slice().reverse();$('h-vb').textContent=r.no||r.ten;
@@ -1425,12 +1435,28 @@ function openHist(){const r=D[xi],L=(LOG[r.gid]||[]).slice().reverse();$('h-vb')
 const hsOf=r=>HTS[r.gid]||null,isHT=r=>!!(hsOf(r)&&hsOf(r).st==='ht'),isBTP=()=>$('dx-role').value==='btp';
 // Trạng thái: — (chưa cập nhật ND nào) / Đã cập nhật (đã Lưu ≥1 ND, chưa Hoàn thành) / Hoàn thành / Bị trả lại
 const htSt=r=>isHT(r)?'ht':hsOf(r)?'tl':r.nd.some(n=>n.x)?'dcn':'none';
-const canCk=r=>isBTP()?isHT(r):!isHT(r)&&r.nd.every(n=>n.x);
+const canCk=r=>isBTP()&&isHT(r); // chỉ BTP tích (để Trả lại). Đơn vị không tích: Hoàn thành theo danh sách Đơn vị gửi
+const eligHT=r=>!isHT(r)&&r.nd.every(n=>n.x); // đủ điều kiện Hoàn thành: đã cập nhật đủ mọi ND
+const ROLE=()=>$('dx-role').value,MEU=()=>({xa:'UBND xã Phú Lâm',tinh:'UBND tỉnh Hòa An',bo:'Bộ Giáo dục và Đào tạo'})[ROLE()];
 const cHT=r=>{const h=hsOf(r);return isHT(r)?'<span class="tag ok" style="white-space:nowrap">Hoàn thành</span><div class="nd">'+h.ng+'</div>':h?'<span class="tag red" style="white-space:nowrap">Bị trả lại</span><div class="nd" title="'+h.ly+'">Lý do: '+h.ly+'</div>':htSt(r)==='dcn'?'<span class="tag">Đã cập nhật</span>':'<span class="muted">—</span>'};
 function ck(g,v){const r=D.find(x=>x.gid===g);if(v&&r&&canCk(r))SEL.add(g);else SEL.delete(g);render()}
 function ckAll(v){SEL.clear();if(v)LASTR.filter(canCk).forEach(r=>SEL.add(r.gid));render()}
 function selBar(){const n=SEL.size;return isBTP()?'<span class="muted small">Đã chọn '+n+' VB</span><button class="btn" '+(n?'':'disabled')+' onclick="openTL([...SEL])">↩ Trả lại ('+n+')</button>'
-  :'<span class="muted small">Đã chọn '+n+' VB</span><button class="btn p" '+(n?'':'disabled')+' onclick="htMany()">✔ Hoàn thành ('+n+')</button>'}
+  :ROLE()==='xa'?'<span class="muted small">ⓘ Dữ liệu đã Lưu được UBND tỉnh và Bộ Tư pháp xem (chưa công nhận). UBND tỉnh Hoàn thành danh sách thì dữ liệu được công nhận.</span>'
+  :'<button class="btn p" onclick="openHTL()">✔ Hoàn thành danh sách</button>'}
+/* Hoàn thành danh sách theo Đơn vị gửi (tỉnh: tỉnh + các xã; Bộ: Bộ) – mọi PL02–PL05 */
+let HTLU=[];
+function openHTL(){const us=[...new Set(D.map(r=>r.dv))].sort((a,b)=>(a===MEU()?-1:b===MEU()?1:a.localeCompare(b,'vi')));HTLU=us;
+  $('htl-body').innerHTML=us.map((u,j)=>{const R=D.filter(r=>r.dv===u),e=R.filter(eligHT).length,m=R.filter(r=>!isHT(r)&&!r.nd.every(n=>n.x)).length,d=R.filter(isHT).length,lg=R.flatMap(r=>(LOG[r.gid]||[]).filter(l=>/cập nhật/i.test(l.a))).map(l=>l.t).sort((a,b)=>dk(b)-dk(a)||b.localeCompare(a))[0]||'—';
+    return'<tr><td style="text-align:center"><input type="checkbox" class="htl-u" value="'+j+'" '+(e?'':'disabled ')+'onchange="htlSum()"></td><td>'+u+(u===MEU()?' <span class="nd">(đơn vị mình)</span>':'')+'</td><td style="text-align:center"><b>'+e+'</b></td><td style="text-align:center">'+m+'</td><td style="text-align:center">'+d+'</td><td>'+lg+'</td></tr>'}).join('');
+  $('htl-all').checked=false;$('htl-err').style.display='none';htlSum();$('m-htl').classList.add('on')}
+function htlSel(){return[...document.querySelectorAll('.htl-u:checked')].map(c=>HTLU[+c.value])}
+function htlSum(){const us=htlSel(),R=D.filter(r=>us.includes(r.dv)),e=R.filter(eligHT).length,m=R.filter(r=>!isHT(r)&&!r.nd.every(n=>n.x)).length;
+  $('htl-sum').innerHTML=us.length?'ⓘ Sẽ hoàn thành <b>'+e+' văn bản</b> của '+us.length+' đơn vị.'+(m?' '+m+' văn bản còn nội dung chưa cập nhật sẽ <b>không</b> được hoàn thành.':''):'ⓘ Chưa chọn đơn vị.'}
+function saveHTL(){const us=htlSel(),R=D.filter(r=>us.includes(r.dv)&&eligHT(r));if(!R.length){$('htl-err').style.display='block';return}
+  if(!confirm('Hoàn thành '+R.length+' văn bản của '+us.join(', ')+'? Sau khi hoàn thành, dữ liệu được công nhận và đơn vị không sửa được.'))return;
+  R.forEach(r=>{HTS[r.gid]={st:'ht',ng:TDS};logH(r.gid,'Hoàn thành','Công nhận dữ liệu – '+MEU()+' hoàn thành danh sách '+r.dv,MEU())});
+  closeM('m-htl');toast('Đã hoàn thành '+R.length+' văn bản.');render()}
 function htMany(){const n=SEL.size;if(!n)return;if(!confirm('Hoàn thành '+n+' văn bản? Sau khi hoàn thành, dữ liệu được công khai cho Bộ Tư pháp và không sửa được.'))return;
   SEL.forEach(g=>{HTS[g]={st:'ht',ng:TDS};logH(g,'Hoàn thành','Công khai cho Bộ Tư pháp')});SEL.clear();toast('Đã hoàn thành '+n+' văn bản.');render()}
 let TLG=[];function openTL(gs){TLG=gs;$('tl-n').textContent=gs.length;$('tl-ly').value='';$('tl-err').style.display='none';$('m-tl').classList.add('on')}
@@ -1450,6 +1476,7 @@ const hanN=n=>{if(n.x||!n.y)return'';const d=days(n);return d<0?'over':d<=15?'so
 const ndSt=n=>!n.x?'cc':n.x.kind||'da'; // trạng thái ND cho bộ lọc
 // Menu Đã xử lý: lọc theo Ngày ban hành của VB xử lý (từ – đến)
 let MENU='all';const xngOk=n=>{const a=$('f-xng1').value?+$('f-xng1').value.replace(/-/g,''):null,b=$('f-xng2').value?+$('f-xng2').value.replace(/-/g,''):null;if(MENU!=='da'||(!a&&!b))return true;const d=n.x&&!n.x.kind?dk(n.x.ng):null;return d!=null&&(!a||d>=a)&&(!b||d<=b)};
+const nCx=n=>!n.x||n.x.kind==='cxl'; // ND chưa xử lý: chưa cập nhật hoặc Chưa xử lý (BBH: không cập nhật coi là chưa xử lý)
 const xd=n=>!!n.x&&!n.x.kind;               // ND Đã xử lý
 const xc=n=>xd(n)||!!(n.x&&n.x.kind==='kxl'); // ND không còn tính hạn (đã xử lý hoặc VB không xử lý)
 const nDone=r=>r.nd.filter(xd).length;
@@ -1493,7 +1520,9 @@ const cX=(r,k)=>{const x=r.nd[k].x;if(x&&x.kind)return'<span class="tag '+(x.kin
 const cNDX=(r,k)=>{const n=r.nd[k],x=n.x;return x?(x.kind?'<span class="nd">Lý do: </span>'+x.gc:(x.ndx||'<span class="muted">—</span>')):''};
 const cHL=(r,k)=>{const x=r.nd[k].x;return x&&!x.kind?(x.hl+(x.den?' – '+x.den:'')):''};
 // Thao tác theo TỪNG NỘI DUNG (như CĐ): chưa cập nhật → nút Cập nhật; đã cập nhật → icon Xem + icon Sửa cập nhật (chỉ sửa VB xử lý / kết quả, không sửa VB được đề xuất)
-const cAct=(r,k)=>{const i=D.indexOf(r),x=r.nd[k].x;if(isBTP())return'<button class="btn" style="height:26px;white-space:nowrap" onclick="openTL(['+r.gid+'])">↩ Trả lại</button>';if(isHT(r))return x?'<button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button>':'<span class="muted">—</span>';if(x&&x.kind==='cxl')return'<button class="btn" style="height:26px;white-space:nowrap" onclick="openX('+i+','+k+')">Cập nhật</button><button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button><button class="ia" title="Sửa lý do chưa xử lý" onclick="openXEdit('+i+','+k+')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>';return x?'<span style="white-space:nowrap"><button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button><button class="ia" title="Sửa cập nhật xử lý" onclick="openXEdit('+i+','+k+')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></span>'
+const cAct=(r,k)=>{const i=D.indexOf(r),x=r.nd[k].x;const eyeB='<button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button>';
+  if(isBTP())return'<span style="white-space:nowrap">'+(x?eyeB:'<span class="muted">—</span>')+(isHT(r)?'<button class="btn" style="height:26px;white-space:nowrap" onclick="openTL(['+r.gid+'])">↩ Trả lại</button>':'')+'</span>';
+  if(r.ro)return x?eyeB:'<span class="muted">—</span>';if(isHT(r))return x?'<button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button>':'<span class="muted">—</span>';if(x&&x.kind==='cxl')return'<button class="btn" style="height:26px;white-space:nowrap" onclick="openX('+i+','+k+')">Cập nhật</button><button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button><button class="ia" title="Sửa lý do chưa xử lý" onclick="openXEdit('+i+','+k+')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>';return x?'<span style="white-space:nowrap"><button class="ia" title="Xem cập nhật xử lý" onclick="viewX('+i+','+k+')">👁</button><button class="ia" title="Sửa cập nhật xử lý" onclick="openXEdit('+i+','+k+')"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></span>'
   :'<button class="btn" style="height:26px;white-space:nowrap" onclick="openX('+i+','+k+')">Cập nhật</button>'};
 
 /* ---------- Cột theo PL: [tiêu đề, hàm, min-width, theo ND?] ---------- */
@@ -1548,7 +1577,7 @@ function msShow(k){$('f-'+k).value=MS[k].length?MS[k].join('; '):''}
 document.addEventListener('click',()=>document.querySelectorAll('.tsp.on').forEach(x=>x.classList.remove('on')));
 
 function base(){const dv=$('f-dv').value,lv=$('f-lv').value,lo=$('f-loai').value,hf=$('f-hf').value,lt=$('f-lt').value,kw=$('f-kw').value.toLowerCase(),tt=$('f-tt').value,cq=$('f-cq').value.trim().toLowerCase(),htnd=$('f-htnd').value,d1=$('f-ng1').value?+$('f-ng1').value.replace(/-/g,''):null,d2=$('f-ng2').value?+$('f-ng2').value.replace(/-/g,''):null,tca=MS.tca,tco=MS.tco,tcs=n=>(n.tc||'').split('; ');
-  const pl=curPL();return D.filter(r=>r.pl===pl&&(!isBTP()||isHT(r))&&(!tt||stOf(r)===tt||st4(r)===tt)&&(!$('f-ht').value||htSt(r)===$('f-ht').value)&&r.nd.some(xngOk)&&(!$('f-ndt').value||r.nd.some(n=>ndSt(n)===$('f-ndt').value))&&(!cq||(r.cq||'').toLowerCase().includes(cq))&&(!tca.length||r.nd.some(n=>tca.every(t=>tcs(n).includes(t))))&&(!tco.length||r.nd.some(n=>tco.some(t=>tcs(n).includes(t))))&&(!htnd||pl!=='PL02'||r.nd.some(n=>n.htnd===htnd))&&(pl==='PL03'||((!d1||dk(r.ng)>=d1)&&(!d2||dk(r.ng)<=d2)))&&(!dv||r.dv===dv)&&(!lv||r.lv===lv)&&(!lo||LOAI[r.g]===lo)&&(!hf||pl!=='PL02'||r.nd.some(n=>(n.hf||r.hf)===hf))&&r.nd.some(ltIn)&&(!kw||(r.no+r.ten).toLowerCase().includes(kw)))}
+  const pl=curPL();return D.filter(r=>r.pl===pl&&(!tt||stOf(r)===tt||st4(r)===tt||(tt==='kxl'&&r.nd.some(n=>n.x&&n.x.kind==='kxl'))||(tt==='chua'&&r.nd.some(nCx)))&&(!$('f-ht').value||htSt(r)===$('f-ht').value)&&r.nd.some(xngOk)&&(!$('f-ndt').value||r.nd.some(n=>ndSt(n)===$('f-ndt').value))&&(!cq||(r.cq||'').toLowerCase().includes(cq))&&(!tca.length||r.nd.some(n=>tca.every(t=>tcs(n).includes(t))))&&(!tco.length||r.nd.some(n=>tco.some(t=>tcs(n).includes(t))))&&(!htnd||pl!=='PL02'||r.nd.some(n=>n.htnd===htnd))&&(pl==='PL03'||((!d1||dk(r.ng)>=d1)&&(!d2||dk(r.ng)<=d2)))&&(!dv||r.dv===dv)&&(!lv||r.lv===lv)&&(!lo||LOAI[r.g]===lo)&&(!hf||pl!=='PL02'||r.nd.some(n=>(n.hf||r.hf)===hf))&&r.nd.some(ltIn)&&(!kw||(r.no+r.ten).toLowerCase().includes(kw)))}
 function sel(id,fn,vals){const cur=$(id).value;$(id).innerHTML='<option value=""></option>'+vals.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+' ('+D.filter(r=>r.pl===curPL()).filter(fn(v)).length+')</option>').join('')}
 function initSel(){lblSel();const DP=D.filter(r=>r.pl===curPL());sel('f-dv',v=>r=>r.dv===v,[...new Set(DP.map(r=>r.dv))]);
   sel('f-lv',v=>r=>r.lv===v,[...new Set(DP.map(r=>r.lv))]);
@@ -1557,11 +1586,11 @@ function initSel(){lblSel();const DP=D.filter(r=>r.pl===curPL());sel('f-dv',v=>r
 function render(){
   const b=base();
   // Cảnh báo đếm theo nội dung, kèm số VB
-  const ALLN=D.flatMap(r=>r.nd),cN=s=>ALLN.filter(n=>hanN(n)===s).length,cV=s=>D.filter(r=>r.nd.some(n=>hanN(n)===s)).length;
+  const DM=D.filter(r=>!r.ro),ALLN=DM.flatMap(r=>r.nd),cN=s=>ALLN.filter(n=>hanN(n)===s).length,cV=s=>DM.filter(r=>r.nd.some(n=>hanN(n)===s)).length; // banner chỉ đếm VB của đơn vị
   const ov=cN('over'),so=cN('soon');
   $('alert').style.display=(ov||so)?'':'none';$('alert').classList.toggle('cl',ALCL);
   $('alert').innerHTML='<div class="t"><span class="ic2">⚠</span><div>Đơn vị có <b class="r">'+ov+' nội dung quá hạn xử lý ('+cV('over')+' VB)</b>, <b class="o">'+so+' nội dung sắp đến hạn ('+cV('soon')+' VB)</b> (trong 15 ngày tới).<span class="tg" onclick="ALCL=!ALCL;render()">'+(ALCL?'▾ Mở rộng':'▴ Thu gọn')+'</span><div class="nd">Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung.</div>'+
-   '<div class="apl"><div class="apl-h">Theo phụ lục:</div>'+[...$('f-pl').options].map(o=>{const R=D.filter(r=>r.pl===o.value),v=s=>R.filter(r=>r.nd.some(n=>hanN(n)===s)).length,a=v('over'),c=v('soon');if(!a&&!c)return'';
+   '<div class="apl"><div class="apl-h">Theo phụ lục:</div>'+[...$('f-pl').options].map(o=>{const R=DM.filter(r=>r.pl===o.value),v=s=>R.filter(r=>r.nd.some(n=>hanN(n)===s)).length,a=v('over'),c=v('soon');if(!a&&!c)return'';
      const eye=(s,t)=>'<span class="eye" title="Xem VB '+t+' của '+o.value+'" onclick="goPL(\''+o.value+'\',\''+s+'\')">👁</span>';
      return'<div class="apl-r'+(o.value===curPL()?' cur':'')+'"><span class="apl-n">• '+o.text+'</span><span class="apl-c">'+(a?'<b class="r">Quá hạn '+a+' VB</b> '+eye('over','quá hạn'):'')+(c?'<b class="o">Sắp đến hạn '+c+' VB</b> '+eye('soon','sắp đến hạn'):'')+'</span></div>'}).join('')+'</div></div></div>';
   const st=s=>r=>stOf(r)===s;
@@ -1574,24 +1603,24 @@ function render(){
   // Sắp xếp: thứ bậc pháp lý (Loại VB) → cùng Số, ký hiệu / Tên VB liền nhau (kể cả khác đơn vị) → PL → Đơn vị → thứ tự bản ghi
   const vk=r=>(r.no||r.ten).toLowerCase();
   const rows=b.filter(f).sort((a,c)=>a.g-c.g||vk(a).localeCompare(vk(c),'vi')||a.pl.localeCompare(c.pl)||a.dv.localeCompare(c.dv,'vi')||D.indexOf(a)-D.indexOf(c));
-  const pl=curPL(),cols=COLS2[pl],nc=cols.length+2;LASTR=rows;[...SEL].forEach(g=>{if(!rows.some(r=>r.gid===g&&canCk(r)))SEL.delete(g)});$('selbar').innerHTML=selBar();const el=rows.filter(canCk);$('f-hf-w').style.display=pl==='PL02'?'':'none';$('f-htnd-w').style.display=pl==='PL02'?'':'none';$('f-ng-w').style.display=pl==='PL03'?'none':'';$('pl-ttl').textContent=PLN[pl];
+  const pl=curPL(),cols=COLS2[pl],nc=cols.length+(isBTP()?2:1);LASTR=rows;[...SEL].forEach(g=>{if(!rows.some(r=>r.gid===g&&canCk(r)))SEL.delete(g)});$('selbar').innerHTML=selBar();const el=rows.filter(canCk);$('f-hf-w').style.display=pl==='PL02'?'':'none';$('f-htnd-w').style.display=pl==='PL02'?'':'none';$('f-ng-w').style.display=pl==='PL03'?'none':'';$('pl-ttl').textContent=PLN[pl];
   const nND=rows.reduce((s,r)=>s+r.nd.length,0);
   $('tot').textContent=rows.length;const nDa=rows.reduce((s,r)=>s+nDone(r),0);const nGt=rows.reduce((s,r)=>s+r.nd.filter(n=>n.x&&n.x.kind==='kxl').length,0);$('tot2').textContent='('+nND+' nội dung: '+nDa+' đã xử lý · '+(nND-nDa-nGt)+' chưa xử lý · '+nGt+' không xử lý (giải trình))';
-  $('head').innerHTML='<tr><th style="width:36px"><input type="checkbox" title="Chọn tất cả VB '+(isBTP()?'đã hoàn thành':'đã cập nhật đủ nội dung')+'" '+(el.length?'':'disabled ')+(el.length&&el.every(r=>SEL.has(r.gid))?'checked ':'')+'onchange="ckAll(this.checked)"></th><th style="width:44px">STT</th>'+cols.map((c,j)=>'<th style="min-width:'+(c[2]||80)+'px">'+c[0]+(c[4]?' '+srtIc(j):'')+'</th>').join('')+'</tr>';
+  const CK=isBTP();$('head').innerHTML='<tr>'+(CK?'<th style="width:36px"><input type="checkbox" title="Chọn tất cả VB '+(isBTP()?'đã hoàn thành':'đã cập nhật đủ nội dung')+'" '+(el.length?'':'disabled ')+(el.length&&el.every(r=>SEL.has(r.gid))?'checked ':'')+'onchange="ckAll(this.checked)"></th>':'')+'<th style="width:44px">STT</th>'+cols.map((c,j)=>'<th style="min-width:'+(c[2]||80)+'px">'+c[0]+(c[4]?' '+srtIc(j):'')+'</th>').join('')+'</tr>';
   let h='',n=pgOff('main');
   // Mỗi NỘI DUNG 1 dòng (không gộp ô VB), STT theo dòng. Lọc Lộ trình: chỉ các ND khớp.
   const ltv=$('f-lt').value,ndv=$('f-ndt').value;
-  const L=rows.flatMap(r=>r.nd.map((x,i)=>({r,i})).filter(o=>ltIn(o.r.nd[o.i])&&(!ndv||ndSt(o.r.nd[o.i])===ndv)&&xngOk(o.r.nd[o.i])));
+  const L=rows.flatMap(r=>r.nd.map((x,i)=>({r,i})).filter(o=>ltIn(o.r.nd[o.i])&&($('f-tt').value!=='chua'||nCx(o.r.nd[o.i]))&&(!ndv||ndSt(o.r.nd[o.i])===ndv)&&xngOk(o.r.nd[o.i])));
   if(SORT.i!=null&&cols[SORT.i]&&cols[SORT.i][4]){const g=cols[SORT.i][4];L.sort((a,b)=>{const x=g(a.r,a.i),y=g(b.r,b.i),ex=x==null||x==='',ey=y==null||y==='';return ex||ey?srtCmp(x,y):srtCmp(x,y)*SORT.d})}
   let pv=null;
   pgSlice('main',L).forEach(o=>{n++;const r=o.r,i=o.i,nv=pv&&vk(pv)!==vk(r);pv=r;
-    const ok=canCk(r);h+='<tr class="'+hanN(r.nd[i])+(nv?' vbsep':'')+'"><td style="text-align:center"><input type="checkbox" '+(ok?'':'disabled title="'+(isHT(r)?'Đã hoàn thành':'Còn nội dung chưa cập nhật tình trạng xử lý')+'" ')+(SEL.has(r.gid)?'checked ':'')+'onchange="ck('+r.gid+',this.checked)"></td><td class="num">'+n+'</td>'+cols.map(c=>'<td>'+(c[3]?c[1](r,i):c[1](r))+'</td>').join('')+'</tr>'});
+    const ok=canCk(r);h+='<tr class="'+hanN(r.nd[i])+(nv?' vbsep':'')+'">'+(CK?'<td style="text-align:center"><input type="checkbox" '+(ok?'':'disabled title="'+(r.ro?'Văn bản của xã – chỉ xem':isHT(r)?'Đã hoàn thành':'Còn nội dung chưa cập nhật tình trạng xử lý')+'" ')+(SEL.has(r.gid)?'checked ':'')+'onchange="ck('+r.gid+',this.checked)"></td>':'')+'<td class="num">'+n+'</td>'+cols.map(c=>'<td>'+(c[3]?c[1](r,i):c[1](r))+'</td>').join('')+'</tr>'});
   h+=rows.length?'<tr class="tot"><td colspan="'+nc+'">Tổng số: '+rows.length+' văn bản ('+nND+' nội dung)</td></tr>':'<tr><td colspan="'+nc+'" style="text-align:center;padding:30px" class="muted">Không có văn bản phù hợp điều kiện lọc</td></tr>';
   $('body').innerHTML=h;$('pg-main').innerHTML=pgBar('main',L.length,render);
 }
 function setChip(c){chip=c;render()}
 function goPL(pl,c){$('f-pl').value=pl;plChg();setChip(c)}
-function reset(){['f-dv','f-lv','f-loai','f-hf','f-lt','f-kw','f-tt','f-ndt','f-ht','f-lt2','f-xng1','f-xng2','f-cq','f-htnd','f-ng1','f-ng2'].forEach(i=>$(i).value='');MS.tca=[];MS.tco=[];msShow('tca');msShow('tco');SORT={i:null,d:1};$('f-pl').value='PL02';initSel();pgReset('main');document.querySelectorAll('.mp-x').forEach(x=>x.classList.remove('on'));chip='all';SEL.clear();render()}
+function reset(){['f-dv','f-lv','f-loai','f-hf','f-lt','f-kw','f-tt','f-ndt','f-ht','f-lt2','f-xng1','f-xng2','f-cq','f-htnd','f-ng1','f-ng2'].forEach(i=>$(i).value='');MS.tca=[];MS.tco=[];msShow('tca');msShow('tco');SORT={i:null,d:1};$('f-pl').value='PL02';initSel();$('f-tt').value=MENU==='all'?'':MENU;pgReset('main');document.querySelectorAll('.mp-x').forEach(x=>x.classList.remove('on'));chip='all';SEL.clear();render()}
 /* ---------- Bản ghi gốc (link từ cột VB) ---------- */
 const SRCF={PL02:'Phân tích các nội dung, quy định cần xử lý',PL03:'Dự kiến phạm vi điều chỉnh',PL04:'Phân tích lý do đề xuất bãi bỏ toàn bộ',PL05:'Phân tích lý do đề xuất tạm ngưng hiệu lực toàn bộ'};
 function openSrc(i){const r=D[i],kv=(k,v)=>'<div class="k">'+k+'</div><div>'+(v||'<span class="muted">—</span>')+'</div>';
@@ -1693,7 +1722,7 @@ function saveX(){const r=D[xi],p=r.pl,m=XMODE,v=k=>$(k)?$(k).value.trim():'',err
   if(nDone(r)===r.nd.length)r.sug=null;
   // Lưu xong đóng popup, về danh sách; NSD tích VB ở danh sách rồi nhấn Hoàn thành
   logH(r.gid,EDIT?'Sửa cập nhật':'Cập nhật',ks.map(k=>'ND'+(k+1)+': '+(m==='xl'?'Đã xử lý bởi '+(v('x-no')||v('x-ten'))+((XST[k].t||'').trim()?' ('+XST[k].t.trim()+')':''):KL[m]+' – '+(XST[k].t||'').trim())).join('<br>'));
-  closeM('m-x');toast((EDIT?'Đã sửa cập nhật ':'Đã cập nhật ')+ks.length+' nội dung. Tích văn bản ở danh sách và nhấn Hoàn thành để công khai dữ liệu.');initSel();render()}
+  closeM('m-x');toast((EDIT?'Đã sửa cập nhật ':'Đã cập nhật ')+ks.length+' nội dung. '+(ROLE()==='xa'?'Dữ liệu đã lưu, UBND tỉnh và Bộ Tư pháp xem được; UBND tỉnh Hoàn thành danh sách để công nhận.':'Nhấn "Hoàn thành danh sách" để công nhận dữ liệu.'));initSel();render()}
 /* Xem (VB đã Hoàn thành): mở popup chỉ xem */
 function xView(on){const m=$('m-x');m.querySelectorAll('.mb input,.mb textarea,.mb select,.mb button').forEach(e=>{if(on)e.disabled=true;else if(e.dataset.v!=='1')e.disabled=false});
   m.querySelectorAll('.mf button').forEach(b=>b.style.display=on&&!/Hủy/.test(b.textContent)?'none':'');const hb=[...m.querySelectorAll('.mf button')].find(b=>/Hủy|Đóng/.test(b.textContent));if(hb)hb.textContent=on?'Đóng':'Hủy'}
