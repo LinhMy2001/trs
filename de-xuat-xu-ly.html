@@ -33,6 +33,8 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fo
 .fi{display:flex;flex-direction:column;gap:4px}
 .fi label{font-size:12px;color:#595959}
 .in,select.in{height:32px;border:1px solid #d9d9d9;border-radius:6px;padding:0 10px;font:inherit;background:#fff;min-width:150px;color:#1f1f1f}
+.in::placeholder{color:#bfbfbf}select.in:has(option[value=""]:checked){color:#bfbfbf}select.in option{color:#1f1f1f}
+.bcg{margin-bottom:14px}.bcl{font-weight:600;margin-bottom:6px}.bcr{display:flex;align-items:center;gap:6px;padding:4px 0;cursor:pointer}.bcr.dis{color:#bfbfbf;cursor:not-allowed}
 .in:focus{outline:none;border-color:#1677ff;box-shadow:0 0 0 2px rgba(22,119,255,.15)}
 .btn{height:32px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;padding:0 14px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#1f1f1f}
 .btn:hover{border-color:#1677ff;color:#1677ff}
@@ -73,6 +75,7 @@ td.num,th.num{text-align:right}
 .md .mb{padding:16px 24px;overflow:auto}
 .md .mf{padding:10px 24px;border-top:1px solid #f0f0f0;display:flex;justify-content:flex-end;gap:8px}
 .sel{background:#f5f5f5;border-radius:6px;padding:8px 12px;margin-bottom:14px;font-size:12.5px;line-height:1.7}
+.srct{border-collapse:collapse;width:max-content;min-width:100%}.srct th,.srct td{border:1px solid #f0f0f0;padding:8px;font-size:12.5px;vertical-align:top;text-align:left}.srct th{background:#fafafa;text-align:center;font-weight:600;font-size:11.5px;color:#595959}.srct th .cn{font-weight:400;margin-top:2px}.srct td{max-width:280px}.srcw{max-height:60vh;overflow:auto}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
 .g2 .full{grid-column:1/-1}
 .g2 .in,.g2 select.in{width:100%}
@@ -1034,8 +1037,8 @@ function aTpl(){toast('Tải file mẫu Excel '+PL_OF(A.hf)+' (mockup) – cùng
 function aImp(f){if(!f)return;toast('Đọc file &quot;'+f.name+'&quot; (mockup): dữ liệu đổ vào bảng để kiểm tra, sửa trước khi Lưu.');$('a-imp').value=''}
 function aDelRow(i){aSync();const r=A.rows[i];A.rows=A.rows.filter(x=>x!==r&amp;&amp;x.par!==r);if(!A.rows.length){A.rows=[blankRow()];if(A.fix){A.rows[0].par=A.fix.P;cpVB(A.rows[0],A.fix.P)}}AERR={};drawAdd()}
 function aFind(i){aSync();const r=A.rows[i],d=DBQG.find(x=>x.no.toLowerCase()===(r.no||'').trim().toLowerCase());
-  if(!d){toast('Không tìm thấy trên CSDLQG về VBQPPL (dữ liệu giả lập). Nhập thủ công.');return}
-  Object.assign(r,{loai:d.loai,cq:d.cq,ng:d.ng,nm:d.ty});A.rows.forEach(x=>{if(x.par===r)cpVB(x,r)});drawAdd();toast('Đã điền thông tin từ CSDLQG (dữ liệu giả lập). Kiểm tra, sai thì sửa.')}
+  if(!d){toast('Không tìm thấy trên CSDLQG về VBQPPL. Nhập thủ công.');return}
+  Object.assign(r,{loai:d.loai,cq:d.cq,ng:d.ng,nm:d.ty});A.rows.forEach(x=>{if(x.par===r)cpVB(x,r)});drawAdd();toast('Đã điền thông tin từ CSDLQG. Kiểm tra, sai thì sửa.')}
 function cell(c,r,i){const id='a-'+c.k+'-'+i,q=s=>esc(s).replace(/&quot;/g,'&amp;quot;'),o=(arr,v)=>'<option value=&quot;&quot;></option>'+arr.map(x=>'<option'+(x===v?' selected':'')+'>'+x+'</option>').join('');
   const st=' style=&quot;width:100%&quot;';
   switch(c.t){
@@ -1213,12 +1216,12 @@ renderDet();
         <div class="fi"><label>Lĩnh vực</label><select class="in" id="f-lv"></select></div>
         <div class="fi"><label>Loại văn bản</label><select class="in" id="f-loai"></select></div>
         <div class="fi" id="f-hf-w"><label>Hình thức xử lý</label><select class="in" id="f-hf"></select></div>
-        <div class="fi"><label>Tiêu chí rà soát (đồng thời)</label><div class="ts"><input class="in" id="f-tca" readonly placeholder="Chọn" onclick="msO('tca',event)"><div class="tsp" id="msp-tca" onclick="event.stopPropagation()"></div></div></div>
-        <div class="fi"><label>Tiêu chí rà soát (lựa chọn)</label><div class="ts"><input class="in" id="f-tco" readonly placeholder="Chọn" onclick="msO('tco',event)"><div class="tsp" id="msp-tco" onclick="event.stopPropagation()"></div></div></div>
-        <div class="fi" id="f-htnd-w"><label>Hình thức xử lý nội dung</label><select class="in" id="f-htnd"><option value=""></option><option>Tạm ngưng hiệu lực một phần</option><option>Giải thích pháp luật</option><option>Hướng dẫn áp dụng VBQPPL</option></select></div>
+        <div class="fi"><label>Tiêu chí rà soát (đồng thời)</label><div class="ts"><input class="in" id="f-tca" readonly placeholder="Tất cả" onclick="msO('tca',event)"><div class="tsp" id="msp-tca" onclick="event.stopPropagation()"></div></div></div>
+        <div class="fi"><label>Tiêu chí rà soát (lựa chọn)</label><div class="ts"><input class="in" id="f-tco" readonly placeholder="Tất cả" onclick="msO('tco',event)"><div class="tsp" id="msp-tco" onclick="event.stopPropagation()"></div></div></div>
+        <div class="fi" id="f-htnd-w"><label>Hình thức xử lý nội dung</label><select class="in" id="f-htnd"><option value="">Tất cả</option><option>Tạm ngưng hiệu lực một phần</option><option>Giải thích pháp luật</option><option>Hướng dẫn áp dụng VBQPPL</option></select></div>
         <div class="fi" id="f-ng-w"><label>Ngày ban hành</label><span class="drg"><input class="in" type="date" id="f-ng1" title="Từ ngày"><span>→</span><input class="in" type="date" id="f-ng2" title="Đến ngày"></span></div>
       </div>
-      <div class="fbt qbt"><button class="btn" onclick="qExp('data')">⎘ Xuất dữ liệu</button><button class="btn" onclick="qExp('bc')">⬇ Xuất báo cáo</button><button class="btn" onclick="reset()">⟳ Nhập lại</button><button class="btn p" onclick="render()">🔍 Tìm kiếm</button></div>
+      <div class="fbt qbt"><button class="btn" onclick="qExp('data')">⎘ Xuất dữ liệu</button><button class="btn" onclick="qExp('bc')">⬇ Xuất báo cáo xử lý VB</button><button class="btn" onclick="reset()">⟳ Nhập lại</button><button class="btn p" onclick="render()">🔍 Tìm kiếm</button></div>
       <!-- Lọc nhanh kèm số liệu -->
       <div class="chips" id="chips"></div>
     </div>
@@ -1233,7 +1236,6 @@ renderDet();
         <thead id="head"></thead>
         <tbody id="body"></tbody>
       </table></div><div id="pg-main"></div>
-      <div class="note">Mockup gợi ý. Xem theo từng phụ lục PL02 – PL05, không gộp (gộp tính sau). Cột theo phụ lục giống Tra cứu dữ liệu rà soát TRS, các cột theo dõi xử lý ở cuối bảng. Bấm Số, kí hiệu (PL03: Tên VB) để xem bản ghi gốc. Dữ liệu giả.</div>
     </div>
   </div>
 </div>
@@ -1268,7 +1270,7 @@ renderDet();
 </div></div>
 
 <!-- Modal: bản ghi gốc (mô phỏng mở Tra cứu dữ liệu rà soát) -->
-<div class="mk" id="m-src"><div class="md" style="width:720px">
+<div class="mk" id="m-src"><div class="md" style="width:min(1500px,96vw)">
   <div class="mh"><span>Bản ghi gốc – Tra cứu dữ liệu rà soát</span> <span class="lnk" onclick="closeM('m-src')">✕</span></div>
   <div class="mb" id="src-body"></div>
   <div class="mf"><button class="btn" onclick="closeM('m-src')">Đóng</button><button class="btn p" onclick="toast('Mở màn Tra cứu dữ liệu rà soát, định vị đúng bản ghi (sẽ nối khi làm thật).')">↗ Mở trong Tra cứu dữ liệu rà soát</button></div>
@@ -1280,6 +1282,18 @@ renderDet();
   <div class="mh"><span>Lịch sử cập nhật xử lý – <b id="h-vb"></b></span> <span class="lnk" onclick="closeM('m-hist')">✕</span></div>
   <div class="mb"><table class="ndt"><thead><tr><th style="width:44px">STT</th><th style="width:130px">Thời gian</th><th style="width:170px">Tài khoản</th><th style="width:120px">Thao tác</th><th>Nội dung</th></tr></thead><tbody id="h-body"></tbody></table></div>
   <div class="mf"><button class="btn" onclick="closeM('m-hist')">Đóng</button></div>
+</div></div>
+<!-- Modal: Xuất báo cáo – chọn loại báo cáo (đề xuất 21/12) -->
+<div class="mk" id="m-bc"><div class="md" style="width:640px">
+  <div class="mh"><span>Xuất báo cáo xử lý VB</span> <span class="lnk" onclick="closeM('m-bc')">✕</span></div>
+  <div class="mb">
+    <div class="bcg"><div class="bcl">Loại báo cáo<span class="req">*</span></div><div id="bc-loai"></div></div>
+    <div class="bcg" id="bc-tt-w"><div class="bcl">Trạng thái</div>
+      <label class="bcr"><input type="radio" name="bc-tt" value="" checked> Tất cả</label>
+      <label class="bcr"><input type="radio" name="bc-tt" value="ht"> Chỉ Hoàn thành (đã công nhận)</label></div>
+    <div class="err" id="bc-err" style="display:none;color:#cf1322;margin-top:8px"></div>
+  </div>
+  <div class="mf"><button class="btn" onclick="closeM('m-bc')">Hủy</button><button class="btn p" onclick="bcGo()">⬇ Xuất</button></div>
 </div></div>
 <!-- Modal: Tỉnh / Bộ Hoàn thành danh sách VB theo Đơn vị gửi (KH 21/12: xã chỉ Lưu; tỉnh Hoàn thành list của xã thì dữ liệu mới được công nhận) -->
 <div class="mk" id="m-htl"><div class="md" style="width:820px">
@@ -1553,7 +1567,18 @@ const COLS2={
 const curPL=()=>$('f-pl').value;
 function plChg(){pgReset('main');SORT={i:null,d:1};MS.tca=[];MS.tco=[];msShow('tca');msShow('tco');initSel();render()}
 function togAdv(){const a=$('adv'),h=a.style.display==='none';a.style.display=h?'':'none';$('adv-ic').textContent=h?'▴ Thu gọn':'▾ Mở rộng'}
-function qExp(t){toast(t==='data'?'Xuất dữ liệu: Excel danh sách '+curPL()+' đang hiển thị (mockup).':'Xuất báo cáo: Word danh sách '+curPL()+' theo mẫu báo cáo (mockup).')}
+/* ---------- Xuất báo cáo: popup chọn loại báo cáo (đề xuất 21/12) ---------- */
+const BCL=[
+  {k:'cn',t:()=>'Dữ liệu cập nhật xử lý văn bản',dd:['Excel']}];
+let BCK='pl';
+function qExp(t){if(t==='data'){toast('Xuất dữ liệu: Excel danh sách '+curPL()+' đang hiển thị (mockup).');return}
+  BCK='';$('bc-loai').innerHTML='<select class="in" id="bc-sel" style="width:100%" onchange="bcSel(this.value)"><option value="">Chọn loại báo cáo</option>'+BCL.map(b=>'<option value="'+b.k+'">'+b.t()+'</option>').join('')+'</select>';
+  document.querySelector('input[name=bc-tt][value=""]').checked=true;
+  $('bc-tt-w').style.display=isBTP()?'':'none';$('bc-err').style.display='none';bcSel(BCK);$('m-bc').classList.add('on')}
+function bcSel(k){BCK=k;const b=BCL.find(x=>x.k===k);$('bc-err').style.display='none'}
+function bcGo(){const b=BCL.find(x=>x.k===BCK);if(!b){$('bc-err').textContent='Chọn loại báo cáo.';$('bc-err').style.display='block';return}
+  const tt=isBTP()&&document.querySelector('input[name=bc-tt]:checked').value==='ht';
+  closeM('m-bc');toast('Đã xuất "'+b.t()+'" – theo điều kiện tìm kiếm hiện tại'+(tt?', chỉ văn bản Hoàn thành':'')+' (mockup).')}
 
 /* Sắp xếp tăng / giảm theo cột (trừ cột text dài) – bấm icon ở tiêu đề cột */
 let SORT={i:null,d:1};
@@ -1578,7 +1603,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.tsp.on').forEa
 
 function base(){const dv=$('f-dv').value,lv=$('f-lv').value,lo=$('f-loai').value,hf=$('f-hf').value,lt=$('f-lt').value,kw=$('f-kw').value.toLowerCase(),tt=$('f-tt').value,cq=$('f-cq').value.trim().toLowerCase(),htnd=$('f-htnd').value,d1=$('f-ng1').value?+$('f-ng1').value.replace(/-/g,''):null,d2=$('f-ng2').value?+$('f-ng2').value.replace(/-/g,''):null,tca=MS.tca,tco=MS.tco,tcs=n=>(n.tc||'').split('; ');
   const pl=curPL();return D.filter(r=>r.pl===pl&&(!tt||stOf(r)===tt||st4(r)===tt||(tt==='kxl'&&r.nd.some(n=>n.x&&n.x.kind==='kxl'))||(tt==='chua'&&r.nd.some(nCx)))&&(!$('f-ht').value||htSt(r)===$('f-ht').value)&&r.nd.some(xngOk)&&(!$('f-ndt').value||r.nd.some(n=>ndSt(n)===$('f-ndt').value))&&(!cq||(r.cq||'').toLowerCase().includes(cq))&&(!tca.length||r.nd.some(n=>tca.every(t=>tcs(n).includes(t))))&&(!tco.length||r.nd.some(n=>tco.some(t=>tcs(n).includes(t))))&&(!htnd||pl!=='PL02'||r.nd.some(n=>n.htnd===htnd))&&(pl==='PL03'||((!d1||dk(r.ng)>=d1)&&(!d2||dk(r.ng)<=d2)))&&(!dv||r.dv===dv)&&(!lv||r.lv===lv)&&(!lo||LOAI[r.g]===lo)&&(!hf||pl!=='PL02'||r.nd.some(n=>(n.hf||r.hf)===hf))&&r.nd.some(ltIn)&&(!kw||(r.no+r.ten).toLowerCase().includes(kw)))}
-function sel(id,fn,vals){const cur=$(id).value;$(id).innerHTML='<option value=""></option>'+vals.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+' ('+D.filter(r=>r.pl===curPL()).filter(fn(v)).length+')</option>').join('')}
+function sel(id,fn,vals){const cur=$(id).value;$(id).innerHTML='<option value="">Tất cả</option>'+vals.map(v=>'<option value="'+v+'"'+(v===cur?' selected':'')+'>'+v+' ('+D.filter(r=>r.pl===curPL()).filter(fn(v)).length+')</option>').join('')}
 function initSel(){lblSel();const DP=D.filter(r=>r.pl===curPL());sel('f-dv',v=>r=>r.dv===v,[...new Set(DP.map(r=>r.dv))]);
   sel('f-lv',v=>r=>r.lv===v,[...new Set(DP.map(r=>r.lv))]);
   sel('f-loai',v=>r=>LOAI[r.g]===v,[...new Set(DP.map(r=>LOAI[r.g]))]);
@@ -1588,7 +1613,7 @@ function render(){
   // Cảnh báo đếm theo nội dung, kèm số VB
   const DM=D.filter(r=>!r.ro),ALLN=DM.flatMap(r=>r.nd),cN=s=>ALLN.filter(n=>hanN(n)===s).length,cV=s=>DM.filter(r=>r.nd.some(n=>hanN(n)===s)).length; // banner chỉ đếm VB của đơn vị
   const ov=cN('over'),so=cN('soon');
-  $('alert').style.display=(ov||so)?'':'none';$('alert').classList.toggle('cl',ALCL);
+  $('alert').style.display=(ov||so)&&MENU!=='da'?'':'none'; /* menu Đã xử lý: không hiện cảnh báo hạn */$('alert').classList.toggle('cl',ALCL);
   $('alert').innerHTML='<div class="t"><span class="ic2">⚠</span><div>Đơn vị có <b class="r">'+ov+' nội dung quá hạn xử lý ('+cV('over')+' VB)</b>, <b class="o">'+so+' nội dung sắp đến hạn ('+cV('soon')+' VB)</b> (trong 15 ngày tới).<span class="tg" onclick="ALCL=!ALCL;render()">'+(ALCL?'▾ Mở rộng':'▴ Thu gọn')+'</span><div class="nd">Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung.</div>'+
    '<div class="apl"><div class="apl-h">Theo phụ lục:</div>'+[...$('f-pl').options].map(o=>{const R=DM.filter(r=>r.pl===o.value),v=s=>R.filter(r=>r.nd.some(n=>hanN(n)===s)).length,a=v('over'),c=v('soon');if(!a&&!c)return'';
      const eye=(s,t)=>'<span class="eye" title="Xem VB '+t+' của '+o.value+'" onclick="goPL(\''+o.value+'\',\''+s+'\')">👁</span>';
@@ -1621,14 +1646,21 @@ function render(){
 function setChip(c){chip=c;render()}
 function goPL(pl,c){$('f-pl').value=pl;plChg();setChip(c)}
 function reset(){['f-dv','f-lv','f-loai','f-hf','f-lt','f-kw','f-tt','f-ndt','f-ht','f-lt2','f-xng1','f-xng2','f-cq','f-htnd','f-ng1','f-ng2'].forEach(i=>$(i).value='');MS.tca=[];MS.tco=[];msShow('tca');msShow('tco');SORT={i:null,d:1};$('f-pl').value='PL02';initSel();$('f-tt').value=MENU==='all'?'':MENU;pgReset('main');document.querySelectorAll('.mp-x').forEach(x=>x.classList.remove('on'));chip='all';SEL.clear();render()}
-/* ---------- Bản ghi gốc (link từ cột VB) ---------- */
-const SRCF={PL02:'Phân tích các nội dung, quy định cần xử lý',PL03:'Dự kiến phạm vi điều chỉnh',PL04:'Phân tích lý do đề xuất bãi bỏ toàn bộ',PL05:'Phân tích lý do đề xuất tạm ngưng hiệu lực toàn bộ'};
-function openSrc(i){const r=D[i],kv=(k,v)=>'<div class="k">'+k+'</div><div>'+(v||'<span class="muted">—</span>')+'</div>';
-  $('src-body').innerHTML='<div class="sel">'+PLN[r.pl]+' · Trạng thái: <span class="tag ok">Đã gửi</span></div><div class="kv">'+
-    kv('Đơn vị báo cáo',r.dv)+kv('Lĩnh vực',r.lv)+kv('Loại văn bản',LOAI[r.g])+kv('Cơ quan ban hành',r.cq)+
-    (r.pl==='PL03'?kv('Tên VB đề xuất ban hành mới',r.ten):kv('Số, ký hiệu',r.no)+kv('Ngày ban hành',r.ng)+kv('Tên gọi / Trích yếu',r.ten))+
-    kv('Căn cứ rà soát',r.cc)+kv(SRCF[r.pl],r.nd.map((n,k)=>cNDt(r,k)).join('<br>'))+
-    (r.pl==='PL02'?kv('Hình thức xử lý văn bản',r.hf):'')+kv('Lộ trình (NSD nhập)',r.nd.map((n,k)=>(r.nd.length>1?'ND'+(k+1)+': ':'')+n.raw).join('<br>'))+kv('Tiêu chí rà soát',r.nd.map((n,k)=>(r.nd.length>1?'ND'+(k+1)+': ':'')+n.tc).join('<br>'))+'</div>';
+/* Bản ghi gốc: dàn ngang đúng cột của phụ lục, giống popup Bản ghi gốc ở Chuẩn hóa dữ liệu (như màn Nhập kết quả rà soát TRS); 1 dòng / nội dung */
+const SRCC=(()=>{const c=(k,l,w)=>({k,l,w});const A=[c('lv','Lĩnh vực',150),c('loai','Loại văn bản',180),c('cq','Cơ quan ban hành văn bản',170),c('no','Số, kí hiệu',190),c('ng','Ngày ban hành (dd/mm/yyyy)',150),c('nm','Tên gọi của văn bản/trích yếu nội dung của văn bản',240),c('cc','Căn cứ rà soát',240)];
+  const T=[c('lt','Lộ trình xử lý',170),c('tc','Tiêu chí rà soát',190),c('gc','Ghi chú',160)];
+  return{PL02:{grp:'TÊN VĂN BẢN ĐƯỢC RÀ SOÁT',g:[1,5],cols:[...A,c('nd','Phân tích các nội dung, quy định cần xử lý của văn bản được rà soát',280),c('hf','Hình thức xử lý văn bản được rà soát',170),...T]},
+    PL03:{grp:'TÊN VĂN BẢN ĐỀ XUẤT BAN HÀNH MỚI',g:[1,3],cols:[c('lv','Lĩnh vực',150),c('loai','Loại văn bản',180),c('cq','Cơ quan ban hành văn bản',170),c('nm','Tên gọi của văn bản được đề xuất ban hành mới',260),c('cc','Căn cứ rà soát',260),c('nd','Dự kiến phạm vi điều chỉnh của văn bản',280),c('lt','Lộ trình xây dựng, ban hành văn bản',170),T[1],T[2]]},
+    PL04:{grp:'TÊN VĂN BẢN ĐƯỢC RÀ SOÁT',g:[1,5],cols:[...A,c('nd','Phân tích lý do đề xuất bãi bỏ toàn bộ',280),...T]},
+    PL05:{grp:'TÊN VĂN BẢN ĐƯỢC RÀ SOÁT',g:[1,5],cols:[...A,c('nd','Phân tích lý do đề xuất tạm ngưng hiệu lực toàn bộ',280),...T]}}})();
+function openSrc(i){const r=D[i],S=SRCC[r.pl],cs=S.cols,g0=S.g[0],g1=S.g[1];
+  const V={lv:()=>r.lv,loai:()=>LOAI[r.g],cq:()=>r.cq,no:()=>r.no,ng:()=>r.ng,nm:()=>r.ten,cc:()=>r.cc,hf:()=>r.hf,nd:k=>cNDt(r,k),lt:k=>r.nd[k].raw,tc:k=>r.nd[k].tc,gc:()=>r.gc};
+  const th=(c,j,rsp)=>'<th'+(rsp?' rowspan="2"':'')+' style="min-width:'+Math.min(c.w,200)+'px">'+c.l.toUpperCase()+'<span class="req">*</span><div class="cn">('+(j+2)+')</div></th>';
+  let h1='<tr><th rowspan="2" style="width:50px">STT<div class="cn">(1)</div></th>',h2='<tr>';
+  cs.forEach((c,j)=>{if(c.k==='gc'){h1+=th(c,j,1).replace('<span class="req">*</span>','');return}if(j<g0||j>g1)h1+=th(c,j,1);else{if(j===g0)h1+='<th colspan="'+(g1-g0+1)+'">'+S.grp+'</th>';h2+=th(c,j,0)}});
+  const body=r.nd.map((n,k)=>'<tr><td class="num">'+(k+1)+'</td>'+cs.map(c=>'<td>'+(V[c.k](k)||'<span class="muted">—</span>')+'</td>').join('')+'</tr>').join('');
+  $('src-body').innerHTML='<div class="sel">Bản ghi trong báo cáo gốc – không bị thay đổi khi chuẩn hóa. Mẫu biểu: <b>'+PLN[r.pl]+'</b> · Đơn vị báo cáo: <b>'+r.dv+'</b> · Trạng thái: <b>Đã gửi</b>'+(r.nd.length>1?' · Văn bản có <b>'+r.nd.length+'</b> nội dung':'')+'</div>'+
+    '<div class="tbw srcw"><table class="srct"><thead>'+h1+'</tr>'+h2+'</tr></thead><tbody>'+body+'</tbody></table></div>';
   $('m-src').classList.add('on')}
 
 /* ---------- Form cập nhật theo TỪNG NỘI DUNG (như CĐ): radio Xử lý / Không xử lý / Giải trình ---------- */
@@ -1636,7 +1668,7 @@ function openSrc(i){const r=D[i],kv=(k,v)=>'<div class="k">'+k+'</div><div>'+(v|
 // Không xử lý / Giải trình: ẩn mục VB xử lý; tích sẵn mọi ND chưa cập nhật (bỏ tích được); Lý do (*) bắt buộc
 let xi=-1,XK=0,XMODE='xl',EDIT=null,XST={};
 const F=(id,l,ph,full,req=true)=>'<div class="fi'+(full?' full':'')+'"><label>'+l+(req?'<span class="req">*</span>':'')+'</label><input class="in" id="'+id+'" placeholder="'+ph+'"></div>';
-const LB={PL02:'văn bản xử lý',PL03:'văn bản đã ban hành',PL04:'văn bản bãi bỏ',PL05:'văn bản tạm ngưng'};
+const LB={PL02:'văn bản xử lý',PL03:'văn bản xử lý',PL04:'văn bản xử lý',PL05:'văn bản xử lý'};
 let xsrc='tay';
 const FNOTE='Không bắt buộc. VD: văn bản chỉ đạo liên quan.';
 function openX(i,k){xi=i;XK=k;EDIT=null;const r=D[i],p=r.pl;xView(false);
@@ -1702,7 +1734,7 @@ let XRES=[];
 function xSearch(){const kw=$('x-kw').value.trim().toLowerCase();
   if(!kw){$('x-res').innerHTML='<div class="xres"><div class="xe">Nhập số, ký hiệu để tìm kiếm.</div></div>';return}
   XRES=DB.filter(x=>x.no&&x.no.toLowerCase().includes(kw));
-  $('x-res').innerHTML='<div class="xres"><div class="xh"><span>Kết quả tìm từ <b>CSDLQG về VBQPPL</b>: '+XRES.length+' văn bản <span class="muted">(dữ liệu giả lập)</span></span><span class="lnk" onclick="$(\'x-res\').innerHTML=\'\'">✕</span></div>'+
+  $('x-res').innerHTML='<div class="xres"><div class="xh"><span>Kết quả tìm từ <b>CSDLQG về VBQPPL</b>: '+XRES.length+' văn bản</span><span class="lnk" onclick="$(\'x-res\').innerHTML=\'\'">✕</span></div>'+
     (XRES.length?XRES.map((x,i)=>'<div class="xi"><span><b>'+x.no+'</b> – '+x.ten+'<span class="nd" style="display:block">'+x.lo+' · '+x.cq+' · ban hành '+x.ng+' · hiệu lực '+x.hl+'</span></span><button class="btn" style="height:26px" onclick="xPick('+i+')">Chọn</button></div>').join('')
       :'<div class="xe">Không tìm thấy văn bản trên CSDLQG về VBQPPL. Nhập thủ công thông tin văn bản.</div>')+'</div>'}
 function xPick(i){fillDb(XRES[i]);$('x-sug').innerHTML='';$('x-res').innerHTML='';toast('Đã điền thông tin văn bản xử lý. Kiểm tra và sửa nếu cần.')}
