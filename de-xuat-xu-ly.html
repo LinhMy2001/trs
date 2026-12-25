@@ -1194,7 +1194,7 @@ renderDet();
 
     <div class="card">
       <div class="ttl"><span id="ttl-m">Danh mục VBQPPL đề xuất xử lý theo kết quả Tổng rà soát</span>
-        <span class="info" data-tip="Danh sách VB đơn vị đã Lưu ở menu Chuẩn hóa dữ liệu (Danh sách chốt PL02 – PL05), có ngay khi Lưu, không chờ tỉnh duyệt; cập nhật tình trạng xử lý không cần duyệt. Mặc định xem theo từng phụ lục; tích Xem tất cả phụ lục để xem PL02 – PL05 trong 1 bảng (tên cột chung, thêm cột Phụ lục). Cột theo phụ lục giống màn Tra cứu dữ liệu rà soát TRS, thêm các cột theo dõi xử lý. Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung. Cảnh báo trước hạn 15 ngày.">i</span>
+        <span class="info" data-tip="Danh sách VB đơn vị đã Lưu ở menu Chuẩn hóa dữ liệu (Danh sách chốt PL02 – PL05), có ngay khi Lưu, không chờ tỉnh duyệt; cập nhật tình trạng xử lý không cần duyệt. Mặc định xem theo từng phụ lục; tích Xem tất cả phụ lục để xem PL02 – PL05 trong 1 bảng (tên cột chung). Cột theo phụ lục giống màn Tra cứu dữ liệu rà soát TRS, thêm các cột theo dõi xử lý. Hạn xử lý = đầu tháng của lộ trình đã chuẩn hóa, tính theo từng nội dung. Cảnh báo trước hạn 15 ngày.">i</span>
       </div>
       <div class="qsec">THÔNG TIN CHUNG</div>
       <div class="fg" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -1401,10 +1401,16 @@ const DB=[
  {no:'22/2026/NĐ-CP',ng:'25/11/2026',cq:'Chính phủ',ten:'Nghị định sửa đổi Nghị định 103/2022/NĐ-CP',hl:'15/01/2027'},
  {no:'45/2026/TT-BGDĐT',ng:'01/12/2026',cq:'Bộ Giáo dục và Đào tạo',ten:'Thông tư sửa đổi Thông tư 12/2019/TT-BGDĐT',hl:'15/01/2027'},
  {no:'50/2026/TT-BGDĐT',ng:'05/12/2026',cq:'Bộ Giáo dục và Đào tạo',ten:'Thông tư quy định về tuyển sinh, thay thế Thông tư 08/2020/TT-BGDĐT',hl:'20/01/2027'},
- {no:'05/2027/QĐ-TTg',ng:'15/12/2026',cq:'Thủ tướng Chính phủ',ten:'Quyết định bãi bỏ Quyết định 26/2014/QĐ-TTg',hl:'01/02/2027'}
+ {no:'05/2027/QĐ-TTg',ng:'15/12/2026',cq:'Thủ tướng Chính phủ',ten:'Quyết định bãi bỏ Quyết định 26/2014/QĐ-TTg',hl:'01/02/2027'},
+ {no:'30/2026/NĐ-CP',ng:'18/12/2026',cq:'Chính phủ',ten:'Nghị định thay thế Nghị định 110/2020/NĐ-CP',hl:'01/03/2027'},
+ {no:'18/2026/QĐ-UBND',ng:'05/11/2026',cq:'UBND xã Phú Lâm',ten:'Quyết định sửa đổi, bổ sung một số điều của Quy định quản lý chợ trên địa bàn xã ban hành kèm theo Quyết định 12/2021/QĐ-UBND',hl:'20/11/2026'},
+ {no:'25/2026/QĐ-UBND',ng:'10/12/2026',cq:'UBND xã Phú Lâm',ten:'Quyết định ban hành Quy định quản lý chợ trên địa bàn xã, thay thế Quyết định 12/2021/QĐ-UBND',hl:'25/12/2026'},
+ {no:'20/2026/QĐ-UBND',ng:'20/11/2026',cq:'UBND xã Phú Lâm',ten:'Quyết định sửa đổi Quy định thu gom rác thải sinh hoạt ban hành kèm theo Quyết định 02/2023/QĐ-UBND',hl:'01/12/2026'}
 ];
 const LOAI_X=['Luật','Nghị quyết của Quốc hội','Nghị định','Nghị quyết của Chính phủ','Quyết định của Thủ tướng Chính phủ','Thông tư','Nghị quyết của HĐND','Quyết định của UBND'];
-const loaiNo=no=>/NĐ-CP/.test(no)?'Nghị định':/QĐ-TTg/.test(no)?'Quyết định của Thủ tướng Chính phủ':/TT-/.test(no)?'Thông tư':'';
+// Demo gợi ý CSDLQG cho VB vai trò Xã (màn mặc định): theo Số, ký hiệu VB được đề xuất
+const XSUG={'12/2021/QĐ-UBND':[{no:'18/2026/QĐ-UBND',qh:'sửa đổi, bổ sung',up:'06/11/2026'},{no:'25/2026/QĐ-UBND',qh:'thay thế',up:'11/12/2026'}],'02/2023/QĐ-UBND':[{no:'20/2026/QĐ-UBND',qh:'sửa đổi, bổ sung',up:'21/11/2026'}]};
+const loaiNo=no=>/QĐ-UBND/.test(no)?'Quyết định của UBND':/NQ-HĐND/.test(no)?'Nghị quyết của HĐND':/NĐ-CP/.test(no)?'Nghị định':/QĐ-TTg/.test(no)?'Quyết định của Thủ tướng Chính phủ':/TT-/.test(no)?'Thông tư':'';
 DB.forEach(d=>d.lo=loaiNo(d.no));
 D.forEach(r=>r.nd.forEach(n=>{if(n.x)n.x.lo=loaiNo(n.x.no)}));
 // Hình thức cập nhật (chốt 15/12): kind '' = Xử lý · 'cxl' = Chưa xử lý (lý do + đính kèm, vẫn tính hạn) · 'kxl' = Không xử lý (giải trình) (lý do + đính kèm). Dữ liệu giả.
@@ -1413,7 +1419,7 @@ D[9].nd[0].x={kind:'kxl',gc:'Luật Giáo dục (sửa đổi) đã ban hành, k
 // gid: các nội dung lưu cùng 1 lần cập nhật dùng chung 1 gid → mở Sửa cập nhật thì mở lại đủ các nội dung đó
 let GID=0;D.forEach(r=>r.nd.forEach(n=>{if(n.x)n.x.gid=++GID}));
 // Gợi ý từ CSDLQG: VB mới có quan hệ hiệu lực với VB được đề xuất XL (lược đồ). Chờ đơn vị xác nhận. Dữ liệu giả.
-D[0].sug={no:'15/2026/NĐ-CP',qh:'sửa đổi, bổ sung',up:'12/11/2026'};
+D[0].sug=[{no:'15/2026/NĐ-CP',qh:'sửa đổi, bổ sung',up:'12/11/2026'},{no:'30/2026/NĐ-CP',qh:'thay thế',up:'18/12/2026'}]; // demo 2 VB → NSD chọn 1
 D[3].sug={no:'50/2026/TT-BGDĐT',qh:'thay thế',up:'06/12/2026'};
 D[7].sug={no:'05/2027/QĐ-TTg',qh:'bãi bỏ',up:'16/12/2026'};
 /* ===== NỐI CHUẨN HÓA DỮ LIỆU → ĐỀ XUẤT XỬ LÝ (cách B, chốt 18/12) =====
@@ -1441,7 +1447,7 @@ function syncDX(){let s;try{s=$('xn').contentWindow.eval(SQ)}catch(e){return fal
   s.rows.filter(q=>q.gone).forEach(q=>{delete XM[q.i];delete HT[q.i]});
   D.length=0;const G={};
   s.rows.filter(q=>(q.own||q.vx)&&!q.gone).forEach(q=>{const key=q.gid;let r=G[key];
-    if(!r){const v=VM[q.gid]||{};r=G[key]={pl:q.pl,gid:q.gid,ro:!q.own,g:gOf(q.lo),no:q.no==='—'?'':q.no,ten:q.nm,hf:q.hf,u:q.u,dv:v.dv||q.u,lv:q.lv,cq:q.cq||'',ng:q.ng||v.ng||'',cc:q.cc||v.cc||'',sug:v.sug||null,nd:[]};D.push(r)}else if(!r.hf.split('; ').includes(q.hf))r.hf+='; '+q.hf;
+    if(!r){const v=VM[q.gid]||{};r=G[key]={pl:q.pl,gid:q.gid,ro:!q.own,g:gOf(q.lo),no:q.no==='—'?'':q.no,ten:q.nm,hf:q.hf,u:q.u,dv:v.dv||q.u,lv:q.lv,cq:q.cq||'',ng:q.ng||v.ng||'',cc:q.cc||v.cc||'',sug:v.sug||XSUG[q.no]||null,lq:q.lq||(q.pl==='PL03'?'Chưa có':''),nd:[]};D.push(r)}else if(!r.hf.split('; ').includes(q.hf))r.hf+='; '+q.hf;
     r.nd.push({k:q.i,t:q.nd,hf:q.hf,m:+q.m||null,y:+q.y||null,raw:q.raw,tc:(q.tc||[]).join('; '),htnd:HT[q.i]||'',x:XM[q.i]||null})});
   $('dx-role').value=s.role;return true}
 function dxRole(v){const b=$('xn').contentWindow.document.querySelector('#role button[data-r="'+v+'"]');if(b)b.click();syncDX();reset()}
@@ -1581,7 +1587,7 @@ const COLS2={
 };
 /* Xem gộp PL02–PL05 (đề xuất 25/12): tích checkbox → 1 bảng, cột chung theo công thức gộp; ô Phụ lục đổi thành chọn nhiều */
 const MUT='<span class="muted">—</span>';
-const COLS_ALL=[['Phụ lục',r=>r.pl,80],...HEAD4,['Số, kí hiệu',cNo,150],['Ngày ban hành (dd/mm/yyyy)',r=>r.pl==='PL03'?MUT:V('ng')(r),120],['Tên văn bản',cTen,240],['Căn cứ rà soát',cCc,220],['Nội dung đề xuất xử lý',cNDc,260,1],['Hình thức xử lý văn bản',(r,k)=>(r.nd[k]&&r.nd[k].hf)||r.hf,140,1],['Lộ trình xử lý',cLT,130,1],['Tiêu chí rà soát',cTC,170,1],['Ghi chú',V('gc'),120],[XH('Văn bản xử lý'),cX,230,1],['Nội dung đã xử lý',(r,k)=>r.pl==='PL02'?cNDX(r,k):MUT,180,1],['Thời điểm có hiệu lực',cHL,110,1],['Trạng thái',cHT,140],['Thao tác',cAct,110,1]];
+const COLS_ALL=[...HEAD4,['Số, kí hiệu',cNo,150],['Ngày ban hành (dd/mm/yyyy)',r=>r.pl==='PL03'?MUT:V('ng')(r),120],['Tên văn bản',cTen,240],['Căn cứ rà soát',cCc,220],['VBQPPL hiện hành liên quan',r=>r.pl==='PL03'&&r.lq?r.lq:MUT,120],['Nội dung đề xuất xử lý',cNDc,260,1],['Hình thức xử lý văn bản',(r,k)=>(r.nd[k]&&r.nd[k].hf)||r.hf,140,1],['Hình thức xử lý với nội dung',(r,k)=>r.pl==='PL02'&&r.nd[k]&&r.nd[k].htnd?r.nd[k].htnd:MUT,150,1],['Lộ trình xử lý',cLT,130,1],['Tiêu chí rà soát',cTC,170,1],['Ghi chú',V('gc'),120],[XH('Văn bản xử lý'),cX,230,1],['Nội dung đã xử lý',(r,k)=>r.pl==='PL02'?cNDX(r,k):MUT,180,1],['Thời điểm có hiệu lực',cHL,110,1],['Trạng thái',cHT,140],['Thao tác',cAct,110,1]];
 const PLS=['PL02','PL03','PL04','PL05'];
 let GOP=false;const GPL=PLS;
 const curPL=()=>$('f-pl').value;
@@ -1750,21 +1756,19 @@ function openX(i,k){xi=i;XK=k;EDIT=null;const r=D[i],p=r.pl;xView(false);
     (p==='PL05'?F('x-hl','Tạm ngưng từ ngày','dd/mm/yyyy')+F('x-den','Đến ngày','dd/mm/yyyy',false,false):F('x-hl',p==='PL04'?'Thời điểm bãi bỏ có hiệu lực':'Ngày có hiệu lực','dd/mm/yyyy'))+
     F('x-ten','Trích yếu / Tên văn bản','Nhập trích yếu',true);
   $('x-gc').value='';$('x-file').value='';$('x-file').nextElementSibling.innerHTML=FNOTE;$('x-err').style.display='none';$('x-kw').value='';$('x-res').innerHTML='';
-  // CSDLQG có VB có quan hệ hiệu lực với VB được đề xuất → chủ động hiển thị + điền sẵn (sửa được)
-  const d=hasSug(r)&&DB.find(x=>x.no===r.sug.no);
-  if(d){fillDb(d);
-    $('x-sug').innerHTML='<div class="sugbox"><div><b>Tìm thấy trên CSDLQG</b> (cập nhật '+r.sug.up+'): <b>'+d.no+'</b> '+r.sug.qh+' '+(r.no||r.ten)+'.<div class="nd">Thông tin đã điền sẵn bên dưới; kiểm tra, sai thì sửa trực tiếp hoặc tìm văn bản khác.</div></div></div>';
-  }else{setManual();
-    $('x-sug').innerHTML='<div class="sugbox none">Chưa tìm thấy văn bản xử lý trên CSDLQG. Nhập số, ký hiệu để tìm hoặc nhập thủ công.</div>';}
+  // Chốt 25/12: CSDLQG có VB có quan hệ hiệu lực → hiện danh sách gợi ý, NSD chọn 1 và bấm "Dùng VB này" mới điền (không tự điền)
+  setManual();
+  if(sugL(r).length)$('x-sug').innerHTML=sugBox(r,'');
+  else{$('x-sug').innerHTML='<div class="sugbox none">Chưa tìm thấy văn bản xử lý trên CSDLQG. Nhập số, ký hiệu để tìm hoặc nhập thủ công.</div>';}
   XST={};XST[k]={c:true,t:''};setXMode('xl');
   $('m-x').classList.add('on');setTimeout(()=>XSNAP=xSnap(),0)}
 // Sửa cập nhật: chỉ sửa VB xử lý / kết quả cập nhật (không sửa VB được đề xuất). Mở lại mọi ND lưu cùng lần (cùng gid); bỏ tích → ND quay về chưa cập nhật
 function openXEdit(i,k){const r=D[i],x=r.nd[k].x;openX(i,k);EDIT=x.gid;
   $('x-ttl').textContent='Sửa cập nhật '+LB[r.pl];
   XST={};r.nd.forEach((n,j)=>{if(n.x&&n.x.gid===EDIT)XST[j]={c:true,t:n.x.kind?n.x.gc||'':n.x.ndx||''}});
-  $('x-sug').innerHTML='';
+  $('x-sug').innerHTML=sugL(r).length?sugBox(r,!x.kind?(x.no||x.ten||''):''):'';
   if(!x.kind){$('x-no').value=x.no||'';$('x-lo').value=x.lo||'';$('x-ng').value=x.ng||'';$('x-cq').value=x.cq||'';$('x-ten').value=x.ten||'';$('x-hl').value=x.hl||'';if($('x-den'))$('x-den').value=x.den||'';
-    xsrc=x.src||'tay';$('x-srctag').innerHTML=xsrc==='db'?'<span class="tag blue">Lấy từ CSDLQG</span>':'<span class="tag">Nhập thủ công</span>'}
+    xsrc=x.src||'tay';$('x-srctag').innerHTML=xsrc==='db'?'<span class="tag blue">Lấy từ CSDLQG</span>':''}
   $('x-nd').innerHTML='';$('x-gc').value=x.note||'';if(x.file)$('x-file').nextElementSibling.innerHTML='File đã đính kèm: 📎 '+x.file+'. Chọn file mới để thay.';
   setXMode(x.kind||'xl')}
 function setXMode(m){document.querySelector('input[name=xmode][value='+m+']').checked=true;xMode(m)}
@@ -1796,9 +1800,16 @@ function xLbl(){const r=D[xi],m=XMODE;if(!r)return;let a=0,g=0,u=0;
   const n=r.nd.length,s=a===n?'tb':a>0?'mp':g===n?'kxl':'chua';
   $('x-lbl').innerHTML='ⓘ Văn bản sẽ ở trạng thái: <b>'+st4L(r.pl,s)+'</b> (đã xử lý '+a+'/'+n+' nội dung'+(g?', không xử lý (giải trình) '+g:'')+(u?', chưa cập nhật '+u:'')+')'}
 function lock(on){['x-no','x-lo','x-ng','x-cq','x-ten'].forEach(k=>{$(k).readOnly=on;if(k==='x-lo')$(k).disabled=on;$(k).classList.toggle('ro',on)})}
+// Gợi ý VB xử lý từ CSDLQG (chốt 25/12): chỉ khi Cập nhật / Sửa; VB đã xử lý toàn bộ thì không; nhiều VB → NSD chọn 1, VB ban hành mới nhất lên đầu
+const sugL=r=>hasSug(r)?[].concat(r.sug).map(s=>({s,d:DB.find(x=>x.no===s.no)})).filter(o=>o.d).sort((a,b)=>dk(b.d.ng)-dk(a.d.ng)):[];
+function sugBox(r,cur){const L=sugL(r),up=L.map(o=>o.s.up).sort((a,b)=>dk(b)-dk(a))[0];
+  return '<div class="sugbox" style="display:block"><div><b>💡 Tìm thấy '+L.length+' văn bản trên CSDLQG</b> có quan hệ hiệu lực với <b>'+(r.no||r.ten)+'</b>.<div class="nd">Chọn văn bản phù hợp và bấm "Xác nhận" để điền thông tin văn bản xử lý.</div></div>'+
+   L.map((o,i)=>'<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer"><input type="radio" name="xsug" value="'+i+'" onchange="$(\'x-sugbtn\').disabled=false" style="margin-top:3px"><span><b>'+o.d.no+'</b> ngày '+o.d.ng+' – '+o.s.qh+' '+(r.no||r.ten)+'<span class="nd" style="display:block">'+o.d.ten+'</span></span></label>').join('')+
+   '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="nd">'+(cur?'Đang lưu: <b>'+cur+'</b>':'')+'</span><button class="btn p" id="x-sugbtn" data-v="1" disabled onclick="useSug()">Xác nhận</button></div></div>'}
+function useSug(){const c=document.querySelector('input[name=xsug]:checked');if(!c)return;const o=sugL(D[xi])[+c.value];fillDb(o.d);toast('Đã điền thông tin '+o.d.no+'. Kiểm tra, tích nội dung rồi bấm Lưu.')}
 function fillDb(d){xsrc='db';$('x-no').value=d.no;$('x-lo').value=d.lo;$('x-ng').value=d.ng;$('x-cq').value=d.cq;$('x-ten').value=d.ten;$('x-hl').value=d.hl;lock(false);
   $('x-srctag').innerHTML='<span class="tag blue">Lấy từ CSDLQG</span>'}
-function setManual(){xsrc='tay';['x-no','x-lo','x-ng','x-cq','x-ten','x-hl'].forEach(k=>$(k).value='');lock(false);$('x-srctag').innerHTML='<span class="tag">Nhập thủ công</span>'}
+function setManual(){xsrc='tay';['x-no','x-lo','x-ng','x-cq','x-ten','x-hl'].forEach(k=>$(k).value='');lock(false);$('x-srctag').innerHTML=''}
 // Tìm VB xử lý trên CSDLQG về VBQPPL theo số, ký hiệu (GIẢ LẬP trên danh sách DB). VB không có số, ký hiệu thì không trả về.
 let XRES=[];
 function xSearch(){const kw=$('x-kw').value.trim().toLowerCase();
